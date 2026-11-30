@@ -4,7 +4,7 @@ title: Titles and Subtitles
 permalink: title.html
 description: "Developer guidance for writing clear, accurate, and accessible titles and subtitles for Census data visualizations."
 tags:
-  - Accessability
+  - Accessibility
   - Informational
 ---
 
