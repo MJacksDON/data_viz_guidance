@@ -156,6 +156,17 @@ Use the [supplied Python implementation]({{ '/ACS_Examples_Builder/examples/pyth
 
 The [executed notebook]({{ '/review/evidence/RUN_ALL_ACS_EXAMPLES_v03_executed.ipynb' | relative_url }}) contains saved outputs from the supplied ACS run. The [run status CSV]({{ '/review/evidence/ACS_Actual_Results/execution_status.csv' | relative_url }}) records generated results. The notebook produces the ACS additions; it does not recreate the historical Census illustrations.
 
+#### Run this example
+
+From the repository root, install the [shared dependencies]({{ '/ACS_Examples_Builder/requirements.txt' | relative_url }}), then run this page's API job with your own activated `CENSUS_API_KEY` supplied through your environment:
+
+```bash
+python -m pip install -r ACS_Examples_Builder/requirements.txt
+python ACS_Examples_Builder/build_acs_examples.py --only bubble_chart --output-root ./toolkit_runs/bubble_chart
+```
+
+Inspect `toolkit_runs/bubble_chart/outputs/bubble_chart/` and `execution_status.csv`. Compare the generated data with the checks in Section 8.5 before publishing. Use a new output directory for each run. The [toolkit reproduction guide]({{ '/ACS_Examples_Builder/REPRODUCE_TOOLKIT.md' | relative_url }}) identifies the expected filenames, saved-data checks, and file-input alternatives. New generation does not establish accessibility conformance or sponsor acceptance.
+
 ### 8.3 R
 
 The analytical definitions and output checks on this page also specify the requirements for an R counterpart. A verified R implementation is not bundled in this combined package. Retain R execution and Python/R agreement as outstanding validation tasks; do not describe them as completed.

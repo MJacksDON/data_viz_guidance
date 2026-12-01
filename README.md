@@ -34,6 +34,10 @@ Capstone team members can either:
 
 All contributions will be reviewed as part of the project workflow.
 
+## Reproduce the ACS toolkit examples
+
+The ten assigned guidance pages link to their Python implementations and page-specific run commands. Start with [Reproduce the toolkit](ACS_Examples_Builder/REPRODUCE_TOOLKIT.md) for installation, expected outputs, API and local-file choices, and saved-data checks. Read the [ten-page readiness record](review/TOOLKIT_READINESS.md) for validation limits and remaining handoff work.
+
 ## GitHub Page Info
 To run the GitHub pages site from your own account after cloning or forking, you will need to update the _config.yml site. You will need to update the url parameter. follow the listed instructions in that file.
 

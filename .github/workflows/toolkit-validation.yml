@@ -1,0 +1,44 @@
+name: Validate ten-page ACS toolkit
+
+on:
+  push:
+    branches: ["maya-toolkit-week7-readiness"]
+  pull_request:
+    paths:
+      - "ACS_Examples_Builder/**"
+      - "assets/examples/**"
+      - "component/NestedCategories.md"
+      - "component/Uncertainty.md"
+      - "visualization_type/**"
+      - "review/**"
+      - ".github/workflows/toolkit-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  saved-data-and-code:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Python dependencies
+        run: python -m pip install -r ACS_Examples_Builder/requirements.txt
+      - name: Compile toolkit Python
+        run: python -m compileall -q ACS_Examples_Builder review
+      - name: Check ten pages, references, and CLI startup
+        run: python review/check_toolkit_delivery.py --check-cli
+      - name: Recalculate supplied data checks
+        run: python review/check_supplied_acs_data.py
+      - name: Check complete nested exports and invalid-input handling
+        run: python -m unittest discover -s review/tests -p "test_*.py"
+
+  site-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Jekyll site without deployment
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site

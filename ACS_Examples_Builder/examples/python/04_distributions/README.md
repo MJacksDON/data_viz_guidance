@@ -1,60 +1,43 @@
-# GB-DATA-001 — Boxplot and Histogram (Python)
+# Boxplot and Histogram: county-income Python examples
 
-This repository-ready example package supports four input options for county-level ACS median-income **estimates**: `api`, `csv`, `excel`, `dataframe`. Local modes do not call the API and do not require API keys. It works for external analysts with their own datasets and authorized output locations.
-
-## Files
-
-- `examples/python/boxplot.py` and `examples/python/histogram.py`: standalone command-line scripts or importable `run()` functions.
-- `examples/python/common/county_income.py`: shared input/validation module, installed alongside the scripts in this package.
-- `notebooks/boxplot_flexible_input.ipynb` and `notebooks/histogram_flexible_input.ipynb`: self-contained Colab/Jupyter notebooks (no shared module file required).
-- `DATA_SCHEMA.md`: supported input columns and interpretation requirements.
+Run the commands below from `ACS_Examples_Builder/examples/python/04_distributions`. The scripts are `boxplot.py` and `histogram.py`; shared helpers are in `common/county_income.py`. Keep this directory structure when copying the examples.
 
 ## Install
 
 ```bash
-python -m pip install pandas numpy matplotlib requests openpyxl
+python -m pip install -r requirements.txt
 ```
 
-## Run on YOUR local CSV (no API key)
+## Reproduce the saved website data without API access
+
+From this directory in the complete repository:
 
 ```bash
-python examples/python/boxplot.py --source csv --input-file ./county_income.csv --states Florida Georgia --output-dir ./results/boxplot
-python examples/python/histogram.py --source csv --input-file ./county_income.csv --states Florida Georgia --bin-width 10000 --output-dir ./results/histogram
+python boxplot.py --source csv --input-file ../../../../assets/examples/boxplot/boxplot_county_data.csv --states Florida Georgia Texas Virginia --output-dir ../../../../toolkit_runs/saved_boxplot
+python histogram.py --source csv --input-file ../../../../assets/examples/histogram/histogram_county_data.csv --states Florida Georgia Virginia --bin-width 10000 --output-dir ../../../../toolkit_runs/saved_histogram
 ```
 
-For Excel, change `--source csv` to `--source excel` and use an `.xlsx` file. The scripts always save results in the analyst-specified output folder.
+Expected figures are `boxplot_acs.png` and `histogram_acs.png` in the respective output directories. Compare county data, summaries, and frequencies with the saved files. These commands regenerate the static county examples, not the separate 67-county interactive Histogram lab.
 
-## Run with a Pandas DataFrame
+For analyst-owned CSV/Excel input, read [DATA_SCHEMA.md](DATA_SCHEMA.md), choose `--source csv` or `--source excel`, and supply your own `--input-file`. Local modes make no API call and require no credentials.
 
 ```python
-import sys
-sys.path.insert(0, 'examples/python')  # only needed when running from repository root
-import pandas as pd
-from boxplot import run as boxplot
-from histogram import run as histogram
-
-df = pd.read_csv('county_income.csv', dtype={'GEOID': str})
-boxplot(source='dataframe', dataframe=df, states=['Florida','Georgia'], year=2024, output_dir='./results/boxplot')
-histogram(source='dataframe', dataframe=df, states=['Florida','Georgia'], year=2024, bin_width=10000, output_dir='./results/histogram')
+from boxplot import run
+result = run(source='dataframe', dataframe=my_dataframe,
+             states=['Florida', 'Georgia'], year=2024, output_dir='./my_results')
 ```
 
-## Optional Census API mode
+## Fresh Census retrieval
 
-Use `--source api` to fetch published 2024 ACS 5-year county B19013 estimates and MOEs. Set your own `CENSUS_API_KEY` in your environment if required; the code never saves it in an output. The API may require an active key. API mode is optional and cannot be used offline.
+Choose `--source api` and omit the input filename. Supply your own `CENSUS_API_KEY` through the environment. The [repository-root guide](../../../REPRODUCE_TOOLKIT.md) provides the selected website jobs and expected output filenames.
 
-## Visual and statistical interpretation
+## Statistical interpretation
 
-- **Boxplot** displays Q1/median/Q3 of **county estimates**, with Tukey 1.5×IQR whiskers and marked outlier counties.
-- **Histogram** displays the number of counties in fixed shared income bins. Bins are shared between selected states and bin counts must reconcile to the valid county count.
-- Neither chart estimates the distribution of incomes *among households*. County estimates have sampling uncertainty, but quartiles, whiskers, and bins are not confidence bounds.
-- Missing, negative, and sentinel income estimates are excluded and counted; the full input and published county estimate MOEs remain in exported tables.
-- Local datasets must be an ACS-equivalent statistical universe and contain a documented `year`. The scripts do not verify local data provenance.
-- Outputs include CSV, PNG, SVG, accessible-table HTML draft, alt-text draft, and an execution manifest. Manual review is required for Section 508 compliance.
+- Each observation is a county median household-income estimate. Counties have equal weight; these are not distributions of individual household incomes.
+- Boxplot uses Q1/median/Q3, 1.5×IQR whiskers, and displayed outliers. Whiskers and quartiles are not confidence limits.
+- Histogram uses common bins across the selected states. Frequencies must reconcile with valid county counts.
+- Retain published county MOEs and record missing/suppressed estimates and exclusions.
+- The 2024 ACS 5-Year release represents 2020–2024, expressed in 2024 dollars.
+- Generated tables and alt text are drafts requiring rendered-page accessibility review.
 
-## Offline test
-
-```bash
-python internal/run_offline_tests.py
-```
-
-The tests use *synthetic, ACS-shaped records*, not official Census data. Live data validation and manual accessibility checks remain outstanding.
+The earlier per-chart notebook paths and `internal/run_offline_tests.py` are not bundled in this directory. Use the repository-level notebook or the documented checks in [TOOLKIT_READINESS.md](../../../../review/TOOLKIT_READINESS.md). Independent reproduction, R parity, and Section 508 conformance remain separate review tasks.

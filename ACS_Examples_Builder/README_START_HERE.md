@@ -1,8 +1,10 @@
-# ACS examples for all 11 Census visualization guidance pages
+# ACS example generator: ten assigned pages and one supplementary job
 
 ## What this package does
 
-`build_acs_examples.py` orchestrates the latest existing Python implementations to retrieve **real ACS estimates** and write PNG/SVG figures, CSV tables, and HTML/text outputs into a single folder. Each page's specialized validations remain in its original script. Nothing in this package fabricates ACS results. The package intentionally **does not include chart images**, because live API responses and a user API key were not available when the package was assembled.
+`build_acs_examples.py` orchestrates the latest existing Python implementations to retrieve **real ACS estimates** and write PNG/SVG figures, CSV tables, and HTML/text outputs into a single folder. Each page's specialized validations remain in its original script. Nothing in this package fabricates ACS results. This generator folder contains code; the complete repository also contains the previously generated ACS figures, data tables, and saved execution evidence under `assets/examples/` and `review/evidence/`. New API retrieval remains a separate run.
+
+For commands from the repository root and selected ten-page jobs, start with [Reproduce the toolkit](REPRODUCE_TOOLKIT.md).
 
 ## Recommended execution: VS Code, Jupyter, or local terminal
 
@@ -73,4 +75,4 @@ The image references use `{{ '/assets/examples/<chart-key>/<chart>.png' | relati
 
 **Authentication:** The Census Bureau documents current API-key requirements at <https://api.census.gov/data/2024/acs/acs1/examples.html>. Do not put keys in tracked files. If your organization restricts API access, use the individual flexible-input scripts with appropriately documented local datasets instead.
 
-**Status:** Runner and packaged Python syntax checked offline. Actual ACS values, successful live API retrieval, numerical output validity, rendering, and manual Section 508 checks remain to be confirmed in the user's environment. This package is a reproducible **generator**, not a collection of completed live-data images.
+**Evidence:** The repository retains the supplied November 10, 2026 execution and saved-data checks. Those historical results do not establish a fresh API run, independent reproduction, Python/R parity, or manual Section 508 review of the current version. Use [REPRODUCE_TOOLKIT.md](REPRODUCE_TOOLKIT.md) for current paths, ten-job commands, expected filenames, and review limits.
