@@ -158,7 +158,7 @@ python -m pip install -r ACS_Examples_Builder/requirements.txt
 python ACS_Examples_Builder/build_acs_examples.py --only histogram --output-root ./toolkit_runs/histogram
 ```
 
-Inspect `toolkit_runs/histogram/outputs/histogram/` and `execution_status.csv`. Compare the generated data with the checks in Section 8.5 before publishing. Use a new output directory for each run. The [toolkit reproduction guide]({{ '/ACS_Examples_Builder/REPRODUCE_TOOLKIT.md' | relative_url }}) identifies the expected filenames, saved-data checks, and file-input alternatives. New generation does not establish accessibility conformance or sponsor acceptance.
+Inspect `toolkit_runs/histogram/outputs/histogram/` and `execution_status.csv`. Compare the generated data with the checks in Section 8.5 before publishing. Use a new output directory for each run. The [toolkit reproduction guide]({{ '/toolkit-reproduction.html' | relative_url }}) identifies the expected filenames, saved-data checks, and file-input alternatives. New generation does not establish accessibility conformance or sponsor acceptance.
 
 ### 8.3 R
 

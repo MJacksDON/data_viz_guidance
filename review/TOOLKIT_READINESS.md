@@ -1,3 +1,9 @@
+---
+layout: default
+title: Ten-page toolkit readiness
+permalink: toolkit-readiness.html
+---
+
 # Ten-page toolkit readiness and handoff
 
 ## Version and scope
@@ -36,6 +42,12 @@ The baseline contains 28 original illustrations plus 12 ACS figures, correspondi
 Thirteen fresh grouped arithmetic checks over the current GitHub CSV contents passed in a separate JavaScript calculation. They cover uncertainty endpoints; Bubble/Scatter poverty ratios and income agreement; Line Graph estimate/MOE conversion multiplication; Area Chart intervals; Stacked Area partitions; Pyramid percentages and total; Nested Categories derived percentage ranges/partition; Boxplot quantiles/whiskers/outliers; and Histogram membership/frequencies.
 
 This evidence checks saved-file arithmetic. It does not execute the Python scripts, independently authenticate Census values, verify the source inflation factors, or demonstrate participant understanding. See [TOOLKIT_SOURCE_AUDIT.json](TOOLKIT_SOURCE_AUDIT.json) for the source blob identities and check names. The existing 16-check Python verifier is retained for actual execution in CI or the maintainer environment.
+
+## Executed validation
+
+[Actions run 46556820110](https://github.com/MJacksDON/data_viz_guidance/actions/runs/46556820110), implementation commit `106341ccf9f6cdc20df81878646a4fe3a8af3d1b`, passed Python compilation, ten-page references and CLI startup, all 16 existing saved-data checks, two Nested Categories export/replay and invalid-partition tests, and the Jekyll build. The branch adds generated-page/link checks as a follow-up; consult its latest Actions result. Automated replay does not establish independent human use, fresh API retrieval, or accessibility conformance.
+
+The sponsor PR creation attempt returned GitHub HTTP 403. [Submission text and the comparison link](PULL_REQUEST_DESCRIPTION.md) are prepared; sponsor PR submission remains pending.
 
 ## Priority acceptance work
 
