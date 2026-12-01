@@ -59,6 +59,10 @@ python ACS_Examples_Builder/build_acs_examples.py --only uncertainty nested_cate
 
 Without `--only`, the runner also executes Small Multiples. Report ten-page coverage and ten-job reproduction separately from this supporting example. Record Python/library versions, source/ref, environment, successful jobs, failures, and assistance. A maintainer-led run is separate from an automated replay.
 
+### If the notebook reports Invalid Key
+
+An HTTP 200 response can still contain an HTML page titled `Invalid Key` rather than Census data. Check the registration link in your Census API-key email and copy only the key code, without quotes or an activation URL. The notebook's key cell now prompts for a fresh value, trims surrounding whitespace, and tests one Florida B19013 request before enabling the ten chart jobs. Rerun that cell after correcting the key. A successful preflight verifies only this small request, not complete chart generation. Do not share credentials, include them in source, or paste request URLs containing a key into public logs.
+
 ## 4. Check the saved numerical evidence without API access
 
 ```bash
