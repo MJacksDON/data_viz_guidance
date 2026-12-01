@@ -36,15 +36,15 @@ JOBS = [
  ('scatter_plot', 'Scatter Plot', '01_bubble_scatter/scatter_plot.py',
   ['--source','api','--states','Florida,Georgia,Texas,Virginia'], ['scatter_plot.png']),
  ('small_multiples', 'Small Multiples', '02_time_series/small_multiples.py',
-  ['--source','api','--years','2021,2022,2023,2024','--states','Florida,Georgia,Texas,Virginia'], ['small_multiples.png']),
+  ['--source','api','--years','2021,2022,2023,2024','--states','Florida,Georgia,Texas,Virginia'], ['small_multiples_acs.png']),
  ('population_pyramid', 'Population Pyramid', '03_components/population_pyramid.py',
   ['--source','api','--year','2024','--states','Florida','--mode','percent'], ['population_pyramid_acs.png']),
  ('boxplot', 'Boxplot', '04_distributions/boxplot.py',
-  ['--source','api','--year','2024','--states','Florida','Georgia','Texas','Virginia'], ['boxplot.png']),
+  ['--source','api','--year','2024','--states','Florida','Georgia','Texas','Virginia'], ['boxplot_acs.png']),
  ('stacked_area', 'Stacked Area Chart', '02_time_series/stacked_area.py',
-  ['--source','api','--years','2021,2022,2023,2024','--states','Florida,Georgia'], ['stacked_area.png']),
+  ['--source','api','--years','2021,2022,2023,2024','--states','Florida,Georgia'], ['stacked_area_florida.png','stacked_area_georgia.png']),
  ('histogram', 'Histogram', '04_distributions/histogram.py',
-  ['--source','api','--year','2024','--states','Florida','Georgia','Virginia'], ['histogram.png']),
+  ['--source','api','--year','2024','--states','Florida','Georgia','Virginia'], ['histogram_acs.png']),
 ]
 
 OUTPUT_FLAGS = {'uncertainty':'--out','nested_categories':'--out','line_graph':'--out',
@@ -116,10 +116,11 @@ def main(argv=None):
                   'reason':reason,'log_file':f'outputs/{key}/execution.log'})
    if not args.continue_on_error:break
    continue
-  images=sorted(dest.glob('*.png'))
-  if not images:
+  images=[dest/name for name in expected]
+  missing=[p.name for p in images if not p.is_file()]
+  if missing:
    record.append({'key':key,'title':title,'status':'failed','dataset':DATASET[key],
-                  'reason':'Script finished without a PNG; inspect output files', 'log_file':f'outputs/{key}/execution.log'})
+                  'reason':'Missing expected figure(s): '+', '.join(missing), 'log_file':f'outputs/{key}/execution.log'})
    if not args.continue_on_error:break
    continue
   print('Generated:',', '.join(p.name for p in images),flush=True)

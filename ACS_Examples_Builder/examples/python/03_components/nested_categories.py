@@ -65,7 +65,11 @@ def run(source='csv',input_file=None,dataframe=None,output_dir='./nested_outputs
     description=('Two ACS 2024 category examples. B03002 Hispanic and non-Hispanic groups are mutually exclusive, '
                  'with race subgroups nested within non-Hispanic origin. DP03 private and public health insurance '
                  'categories overlap and must not be stacked or summed as a partition. See the data table for values and denominators.')
-    names=['NAME','B03002_001E','not_hispanic_pct','hispanic_pct','DP03_0095E','private_pct','public_pct','overlap_count_derived']
+    # Preserve the source counts used by every partition and overlap check.
+    # This CSV is both a readable result and a reusable local input for this example.
+    names=['NAME'] + (['state'] if 'state' in frame.columns else [])
+    names += (['year'] if 'year' in frame.columns else []) + B + D
+    names += ['not_hispanic_pct','hispanic_pct','private_pct','public_pct','overlap_count_derived']
     table_and_manifest(frame[names],out,'nested_categories_acs',title='ACS nested and overlapping categories',description=description,metadata={'source_mode':source,'year':year,'states':frame.NAME.tolist(),'category_relationships':['B03002: partition with nested subgroups','DP03: overlapping coverage types'],'api_key_saved':False})
     return frame
 

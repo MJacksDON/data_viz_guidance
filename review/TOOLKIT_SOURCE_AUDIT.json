@@ -1,0 +1,196 @@
+{
+  "baseline_repository": "emolfino-census/data_viz_guidance",
+  "baseline_commit": "1d863434f33b825ba02692e64f8bd2b9ac9ac2af",
+  "prior_merged_pr": "https://github.com/emolfino-census/data_viz_guidance/pull/11",
+  "page_inspection": [
+    {
+      "page": "component/Uncertainty.md",
+      "pythonExists": true,
+      "images": 7,
+      "emptyAlt": 0,
+      "missingFileReferences": [],
+      "hasRunCommand": false,
+      "pendingR": true,
+      "originalImages": 6,
+      "acsImages": 1
+    },
+    {
+      "page": "component/NestedCategories.md",
+      "pythonExists": true,
+      "images": 5,
+      "emptyAlt": 0,
+      "missingFileReferences": [],
+      "hasRunCommand": false,
+      "pendingR": true,
+      "originalImages": 3,
+      "acsImages": 2
+    },
+    {
+      "page": "visualization_type/AreaChart.md",
+      "pythonExists": true,
+      "images": 3,
+      "emptyAlt": 0,
+      "missingFileReferences": [],
+      "hasRunCommand": false,
+      "pendingR": true,
+      "originalImages": 2,
+      "acsImages": 1
+    },
+    {
+      "page": "visualization_type/Boxplot.md",
+      "pythonExists": true,
+      "images": 2,
+      "emptyAlt": 0,
+      "missingFileReferences": [],
+      "hasRunCommand": false,
+      "pendingR": true,
+      "originalImages": 1,
+      "acsImages": 1
+    },
+    {
+      "page": "visualization_type/bubblechart.md",
+      "pythonExists": true,
+      "images": 3,
+      "emptyAlt": 0,
+      "missingFileReferences": [],
+      "hasRunCommand": false,
+      "pendingR": true,
+      "originalImages": 2,
+      "acsImages": 1
+    },
+    {
+      "page": "visualization_type/Histogram.md",
+      "pythonExists": true,
+      "images": 2,
+      "emptyAlt": 0,
+      "missingFileReferences": [],
+      "hasRunCommand": false,
+      "pendingR": true,
+      "originalImages": 1,
+      "acsImages": 1
+    },
+    {
+      "page": "visualization_type/LineGraph.md",
+      "pythonExists": true,
+      "images": 5,
+      "emptyAlt": 0,
+      "missingFileReferences": [],
+      "hasRunCommand": false,
+      "pendingR": true,
+      "originalImages": 4,
+      "acsImages": 1
+    },
+    {
+      "page": "visualization_type/PopulationPyramid.md",
+      "pythonExists": true,
+      "images": 6,
+      "emptyAlt": 0,
+      "missingFileReferences": [],
+      "hasRunCommand": false,
+      "pendingR": true,
+      "originalImages": 5,
+      "acsImages": 1
+    },
+    {
+      "page": "visualization_type/ScatterPlot.md",
+      "pythonExists": true,
+      "images": 4,
+      "emptyAlt": 0,
+      "missingFileReferences": [],
+      "hasRunCommand": false,
+      "pendingR": true,
+      "originalImages": 3,
+      "acsImages": 1
+    },
+    {
+      "page": "visualization_type/StackedAreaChart.md",
+      "pythonExists": true,
+      "images": 3,
+      "emptyAlt": 0,
+      "missingFileReferences": [],
+      "hasRunCommand": false,
+      "pendingR": true,
+      "originalImages": 1,
+      "acsImages": 2
+    }
+  ],
+  "arithmetic": {
+    "method": "JavaScript recalculation over pinned GitHub CSV contents",
+    "checks": {
+      "uncertainty_intervals": true,
+      "bubble_chart_poverty_ratio": true,
+      "bubble_chart_income_agreement": true,
+      "scatter_plot_poverty_ratio": true,
+      "scatter_plot_income_agreement": true,
+      "line_conversions": true,
+      "area_intervals": true,
+      "stacked_partition": true,
+      "pyramid_percent": true,
+      "pyramid_total": true,
+      "nested_derived_partition": true,
+      "boxplot_summaries": true,
+      "histogram_frequencies": true
+    },
+    "passed": true,
+    "limits": [
+      "Not Python execution",
+      "Not independent human reproduction",
+      "No fresh API retrieval or source audit",
+      "Not rendered-site or accessibility evaluation"
+    ]
+  },
+  "csv_sources": [
+    {
+      "path": "assets/examples/uncertainty/uncertainty_acs.csv",
+      "blob_sha": "d100d5bd19dd75e7dbe69536806aa09bf291a9c5"
+    },
+    {
+      "path": "assets/examples/nested_categories/nested_categories_acs.csv",
+      "blob_sha": "a99b4772f68876ec2fbaf2813f00bcd21f5deec4"
+    },
+    {
+      "path": "assets/examples/area_chart/area_chart_data.csv",
+      "blob_sha": "a5704b22f35876fcfb2129eac6a8ba76dc1ae5e8"
+    },
+    {
+      "path": "assets/examples/boxplot/boxplot_summary.csv",
+      "blob_sha": "2139ba9528c2274f70f883cccc0f0ba2cb67b91c"
+    },
+    {
+      "path": "assets/examples/boxplot/boxplot_county_data.csv",
+      "blob_sha": "69d9e9f0b818ba7ff5fa9933e7d184a3ff1f206a"
+    },
+    {
+      "path": "assets/examples/bubble_chart/bubble_chart_data.csv",
+      "blob_sha": "f8636f6755624928464858bd5ec46f4af4b899ab"
+    },
+    {
+      "path": "assets/examples/histogram/histogram_summary.csv",
+      "blob_sha": "2428f8bbe9d694438919cabf21716cfcb7802c35"
+    },
+    {
+      "path": "assets/examples/histogram/histogram_bins.csv",
+      "blob_sha": "c974b8048b3e0bbe2d37838aaf14aee187090284"
+    },
+    {
+      "path": "assets/examples/histogram/histogram_county_data.csv",
+      "blob_sha": "2b26aa8526c6c3bac9fefa2531ad65417178f8bc"
+    },
+    {
+      "path": "assets/examples/line_graph/linegraph_acs_income_2024_dollars.csv",
+      "blob_sha": "c8f88063f1946be2a0f62746f8d5794ddd8883a7"
+    },
+    {
+      "path": "assets/examples/population_pyramid/population_pyramid_acs.csv",
+      "blob_sha": "0253b7ca634bc813d3166f56dc1daabba778cc0f"
+    },
+    {
+      "path": "assets/examples/scatter_plot/scatter_plot_data.csv",
+      "blob_sha": "f8636f6755624928464858bd5ec46f4af4b899ab"
+    },
+    {
+      "path": "assets/examples/stacked_area/stacked_area_acs_data.csv",
+      "blob_sha": "73c376a7ba96ba4871c206218e71efdbcb1b5cab"
+    }
+  ]
+}

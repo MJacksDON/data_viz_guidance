@@ -1,72 +1,45 @@
-# GB-DATA-001 — Flexible Data Input Pilot
+# Bubble Chart and Scatter Plot: Python examples
 
-This package upgrades **Bubble Chart** and **Scatter Plot** so external analysts can use a saved CSV, Excel workbook or in-memory data frame. The Census API is **optional** and must be explicitly selected. Local inputs need no API key and no internet connection once software dependencies are installed.
+Run the commands below from `ACS_Examples_Builder/examples/python/01_bubble_scatter`. For a complete repository, prefer the [toolkit reproduction guide](../../../REPRODUCE_TOOLKIT.md), which uses commands from the repository root.
 
-## Quick start — Python
+## Install
 
-Install: `python -m pip install pandas matplotlib requests openpyxl`
+```bash
+python -m pip install pandas numpy matplotlib requests openpyxl
+```
 
-From an analyst-owned CSV with the documented schema:
+## Analyst-provided inputs
+
+Both scripts accept CSV, Excel, or a Pandas DataFrame. Read [DATA_INPUT_SCHEMA.md](DATA_INPUT_SCHEMA.md) before choosing a file; published output CSVs and raw API input schemas are not automatically interchangeable.
 
 ```bash
 python bubble_chart.py --source csv --input ./my_acs_data.csv --out ./my_bubble_outputs
-python scatter_chart.py --source csv --input ./my_acs_data.csv --out ./my_scatter_outputs
+python scatter_plot.py --source csv --input ./my_acs_data.csv --states Florida,Georgia --out ./my_scatter_outputs
+python bubble_chart.py --source excel --input ./my_data.xlsx --out ./my_excel_outputs
 ```
 
-From an Excel workbook:
-
-```bash
-python bubble_chart.py --source excel --input ./my_data.xlsx --sheet 0 --out ./outputs
-```
-
-Use only Florida and Georgia from a file:
-
-```bash
-python scatter_chart.py --source csv --input ./my_acs_data.csv --states Florida,Georgia --out ./outputs
-```
-
-From a Python DataFrame:
+The actual scatter script is `scatter_plot.py`. The file-input option is `--input`. File modes do not call the API or require an API key.
 
 ```python
 from bubble_chart import run
 result = run(source='dataframe', dataframe=my_dataframe, output_dir='./outputs')
 ```
 
-To fetch public Census data directly (network and own API key required):
+## Fresh Census retrieval
+
+Supply your own activated `CENSUS_API_KEY` through your environment or notebook secret facility; do not put its value in code, commands saved to history, or tracked outputs.
 
 ```bash
-export CENSUS_API_KEY='your-key'  # use your environment's secret manager instead when available
-python bubble_chart.py --source api --states Florida,Georgia --out ./outputs
+python bubble_chart.py --source api --states Florida,Georgia --out ./api_bubble
+python scatter_plot.py --source api --states Florida,Georgia --out ./api_scatter
 ```
 
-Never save a key in a notebook cell or Git repository. Analysts can inspect the chart and CSV in `--out`; the HTML table and alternative text are **draft accessibility aids** and require review. The data examples use Census measures with 2024 reference-year definitions.
+Inspect PNG/SVG, CSV, HTML, descriptive-text drafts, and manifests in the selected output folder. Compare source definitions and values before publishing.
 
-## Colab notebooks
+## Coverage and interpretation
 
-Upload either `.ipynb` file. Change `SOURCE` to `csv`, `excel`, `dataframe`, or `api` in the configuration cell. For CSV/Excel input, upload the file to the Colab runtime or use an analyst-controlled mounted directory and update `INPUT_FILE`. For DataFrame mode, define `ANALYST_FRAME` in an earlier cell. For API mode, retrieve your own key from Colab Secrets and put it in `os.environ['CENSUS_API_KEY']` **without displaying it**. Notebook code is embedded: no private local `.py` file is needed.
+The examples use 2024 ACS income, poverty, and population definitions. Bubble size represents population; poverty percentages use the poverty-status universe. Correlation or the apparent arrangement of four selected states does not establish causation or a general population relationship. Verify titles, units, year, provenance, and uncertainty when adapting local data.
 
-## R
+This directory contains the two Python scripts and their schema. It does not contain the previously referenced standalone notebooks, R scripts, or offline-test CSV. The repository-level notebook is [RUN_ALL_ACS_EXAMPLES.ipynb](../../../RUN_ALL_ACS_EXAMPLES.ipynb); it runs the packaged API workflow and has its own setup requirements. Verified R counterparts for these two examples remain outstanding.
 
-Install once: `install.packages(c('jsonlite', 'ggplot2', 'readxl'))`. Install `httr` additionally if using the API.
-
-```r
-Sys.setenv(BUBBLE_DATA_SOURCE='csv', BUBBLE_INPUT_FILE='./my_acs_data.csv',
-           BUBBLE_OUTPUT_DIR='./my_bubble_outputs')
-source('bubble_chart.R')
-```
-
-For Excel: set `BUBBLE_DATA_SOURCE='excel'` (or `SCATTER_DATA_SOURCE='excel'`) and `*_INPUT_FILE` to an `.xlsx` file. For a loaded R data frame:
-
-```r
-ANALYST_DATA <- read.csv('my_acs_data.csv')
-Sys.setenv(SCATTER_DATA_SOURCE='dataframe', SCATTER_OUTPUT_DIR='./outputs')
-source('scatter_chart.R')
-```
-
-API mode: set `*_DATA_SOURCE='api'`, provide your own `CENSUS_API_KEY`, and optionally set `*_STATES`. R was not executed in the current development environment; test R execution and Python/R parity before relying on it for publication.
-
-## Validation and limitations
-
-Read [DATA_INPUT_SCHEMA.md](DATA_INPUT_SCHEMA.md). Both chart pipelines enforce required fields, geography uniqueness, valid numeric counts and denominators, and poverty ratios in 0–100%. **A renamed dataset is not automatically statistically comparable.** The demonstration assumes 2024 ACS measures and units. Different release years, different geographic units, or non-ACS datasets require confirmation of source metadata, inflation basis, uncertainty methods, and code captions before publication. Both scripts currently reuse 2024 labels; a general-purpose cross-year mode is outside this pilot.
-
-The following evidence was produced in an **offline test with synthetic input only**: [OFFLINE_TEST_RESULTS.csv](OFFLINE_TEST_RESULTS.csv). Live Census API execution, R/Python parity, and manual Section 508 testing were not completed.
+Generated HTML and alternative text are draft accessibility aids. Review the rendered page with the agreed accessibility process. Source inspection and arithmetic checks do not establish live API success, independent human reproduction, or Section 508 conformance.

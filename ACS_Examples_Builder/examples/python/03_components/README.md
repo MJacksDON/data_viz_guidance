@@ -1,51 +1,35 @@
-# Flexible-input Python component examples
+# Uncertainty, Nested Categories, and Population Pyramid
 
-Three independently reusable Python examples for the public Census Bureau visualization guidance: **Visualizing Uncertainty**, **Nested or Non-Mutually Exclusive Categories**, and **Population Pyramid**.
+Run commands from `ACS_Examples_Builder/examples/python/03_components`. Keep the supplied `common` directory alongside the scripts. See the [repository-root reproduction guide](../../../REPRODUCE_TOOLKIT.md) for the website's exact API jobs and expected outputs.
 
-These examples follow GB-DATA-001 and GB-REP-001. **The Census API is optional.** Analysts can select their own CSV/Excel input file, in-memory Pandas DataFrame, output location, and geographies without needing access to the original author's files. No private project process or approval is required.
-
-## Installation
-
-Python 3.10+:
+## Install
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-Run from `examples/python`, or place the `common` folder alongside the scripts when copying files into another directory.
+## Local input
 
-## Command-line examples (no API access)
+Read [DATA_SCHEMA.md](DATA_SCHEMA.md). CSV/Excel/DataFrame modes require the ACS-named source columns for the selected example and make no API call.
 
 ```bash
-python uncertainty.py --source csv --input-file ./my_acs_extract.csv --states Florida,Georgia --out ./outputs_uncertainty
-python nested_categories.py --source excel --input-file ./my_acs_extract.xlsx --states Florida,Georgia --out ./outputs_nested
-python population_pyramid.py --source csv --input-file ./my_b01001.csv --states Florida,Georgia --mode percent --out ./outputs_pyramid
+python uncertainty.py --source csv --input-file ./my_income.csv --states Florida,Georgia --out ./outputs_uncertainty
+python nested_categories.py --source excel --input-file ./my_joined_category_counts.xlsx --states Florida,Georgia --out ./outputs_nested
+python population_pyramid.py --source csv --input-file ./my_b01001.csv --states Florida --mode percent --out ./outputs_pyramid
 ```
-
-For API demonstrations, use `--source api` and omit `--input-file`. Supply `CENSUS_API_KEY` via your environment if required for the Census service; never include an API key in published code.
-
-## Pandas DataFrame example
 
 ```python
-import pandas as pd
 from uncertainty import run
-frame = pd.read_csv('./my_acs_extract.csv')
-result = run(source='dataframe', dataframe=frame, states=['Florida'], output_dir='./outputs')
+result = run(source='dataframe', dataframe=my_dataframe, states=['Florida'], output_dir='./outputs')
 ```
 
-The equivalent function `run(...)` is available in `nested_categories.py` and `population_pyramid.py` (with optional `mode='count'|'percent'`).
+A `run(...)` function is available in each script. For API retrieval, use `--source api`, omit the input filename, and supply your own activated `CENSUS_API_KEY` securely through the environment.
 
-## Colab notebooks
+## Export and interpretation
 
-The three notebooks in `notebooks/` contain their own copies of the Python scripts and reusable utilities. Run setup and choose the input location before running the final cell. You **do not** need access to the original developer's files.
+- **Uncertainty:** retain estimates, published 90% MOEs, and endpoints. Interval overlap alone does not establish significance.
+- **Nested Categories:** new runs export the raw B03002 partition counts and DP03 coverage counts used in the checks, plus derived percentages and overlap. The older published eight-column CSV does not contain those raw counts and cannot be replayed as a complete local input. Regenerate and verify a full export before replacing the published data or table.
+- **Population Pyramid:** age/sex groups must reconcile to total population; percentages of both sexes together sum to 100%. Published sex categories describe the source table's definitions.
+- Generated figures, tables, and text require statistical and accessibility review.
 
-For field definitions, expected tables, and statistical limitations, read `DATA_SCHEMA.md`.
-
-## Safety and interpretation
-
-- **Uncertainty:** B19013 MOEs produce 90% intervals; never use overlap alone to assert statistical significance.
-- **Nested Categories:** B03002 origin groups form a partition; DP03 private/public insurance groups may overlap and must not be stacked as if mutually exclusive. If using non-Census files, map and validate definitions before reusing the code.
-- **Population Pyramid:** B01001 age/sex groups must reconcile to total population; percentages of both sexes together equal 100%.
-- **Section 508:** Draft alt text and HTML tables are supporting artifacts; manual deployed-page review is needed.
-
-The offline tests use simulated ACS-shaped values; they do **not** establish live API validity, statistical representativeness, Python/R parity, or full Section 508 compliance.
+Per-chart notebooks are not bundled in this folder. The repository-level [RUN_ALL_ACS_EXAMPLES.ipynb](../../../RUN_ALL_ACS_EXAMPLES.ipynb) runs the packaged API workflow. R counterparts and Python/R agreement for these examples remain to be verified. See the [readiness record](../../../../review/TOOLKIT_READINESS.md) for evidence and outstanding work.
