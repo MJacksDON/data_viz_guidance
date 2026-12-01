@@ -31,6 +31,21 @@ for name,d in bins.groupby('state',sort=False):
  counts,_=np.histogram(v,bins=edges);ok &= np.array_equal(counts,d.county_count) and counts.sum()==len(v)
 checks['histogram_counts_and_boundaries']=bool(ok)
 checks['boxplot_histogram_shared_counties_match']=bool(box[box.GEOID.isin(h.GEOID)].sort_values('GEOID').reset_index(drop=True).equals(h.sort_values('GEOID').reset_index(drop=True)))
-report={'checks':checks,'passed':all(checks.values()),'limitations':['Nested export omits raw B03002 children and raw DP03 coverage counts: full raw category and intersection checks cannot be independently rerun from saved CSV.','Checks establish arithmetic consistency of supplied files; no fresh API query or independent source audit performed.','Chart appearance, published-page accessibility, and R parity require separate review.']}
-(Path(__file__).resolve().parent/'ACS_DATA_CHECKS.json').write_text(json.dumps(report,indent=2));print(json.dumps(report,indent=2))
+children = [f'B03002_{i:03d}E' for i in range(3,10)]
+required = ['B03002_001E','B03002_002E','B03002_012E',*children,
+            'DP03_0095E','DP03_0096E','DP03_0097E','DP03_0098E','DP03_0099E']
+checks['nested_required_raw_fields'] = all(c in n for c in required)
+checks['nested_origin_counts_partition'] = bool((n.B03002_001E == n.B03002_002E+n.B03002_012E).all())
+checks['nested_child_counts_reconcile'] = bool((n[children].sum(axis=1) == n.B03002_002E).all())
+checks['nested_origin_percentages_from_counts'] = bool(np.allclose(n.not_hispanic_pct,100*n.B03002_002E/n.B03002_001E) and np.allclose(n.hispanic_pct,100*n.B03002_012E/n.B03002_001E))
+checks['nested_insurance_counts_reconcile'] = bool((n.DP03_0095E == n.DP03_0096E+n.DP03_0099E).all())
+checks['nested_coverage_percentages_from_counts'] = bool(np.allclose(n.private_pct,100*n.DP03_0097E/n.DP03_0095E) and np.allclose(n.public_pct,100*n.DP03_0098E/n.DP03_0095E))
+checks['nested_overlap_identity'] = bool((n.overlap_count_derived == n.DP03_0097E+n.DP03_0098E-n.DP03_0096E).all())
+checks['nested_overlap_bounds'] = bool((n.overlap_count_derived>=0).all() and (n.overlap_count_derived<=n[['DP03_0097E','DP03_0098E']].min(axis=1)).all() and (n.DP03_0097E<=n.DP03_0096E).all() and (n.DP03_0098E<=n.DP03_0096E).all())
+report={'checks':checks,'passed':all(checks.values()),'limitations':[
+ 'Checks establish arithmetic consistency of saved files; no new API query or independent source audit performed.',
+ 'Figure layouts, published-page accessibility, source-factor provenance, R parity and maintainer outcomes require separate evidence.'
+]}
+(Path(__file__).resolve().parent/'ACS_DATA_CHECKS.json').write_text(json.dumps(report,indent=2)+'\n')
+print(json.dumps(report,indent=2))
 assert all(checks.values())

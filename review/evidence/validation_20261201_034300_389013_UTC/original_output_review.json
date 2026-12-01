@@ -1,0 +1,137 @@
+{
+  "run_id": "validation_20261201_034300_389013_UTC",
+  "analyst_run_time_et": "2026-11-30 22:43:00 EST",
+  "generated_jobs": 10,
+  "failed_jobs": 0,
+  "unique_pngs": 12,
+  "checks": {
+    "uncertainty_endpoints": true,
+    "scatter_bubble_identical_values": true,
+    "poverty_percentage": true,
+    "income_cross_page_consistency": true,
+    "line_inflation_multiplication": true,
+    "line_2024_income_matches": true,
+    "area_intervals": true,
+    "area_2024_count_matches_scatter": true,
+    "stacked_population_partition": true,
+    "pyramid_population_partition": true,
+    "pyramid_sex_totals": true,
+    "nested_origin_percentage_partition": true,
+    "nested_coverage_percent_ranges": true,
+    "boxplot_county_summaries": true,
+    "histogram_counts_and_boundaries": true,
+    "boxplot_histogram_shared_counties_match": true,
+    "nested_required_raw_fields": true,
+    "nested_origin_counts_partition": true,
+    "nested_child_counts_reconcile": true,
+    "nested_origin_percentages_from_counts": true,
+    "nested_insurance_counts_reconcile": true,
+    "nested_coverage_percentages_from_counts": true,
+    "nested_overlap_identity": true,
+    "nested_overlap_bounds": true
+  },
+  "arithmetic_check_count": 24,
+  "arithmetic_passed": true,
+  "primary_exports": [
+    {
+      "file": "uncertainty/uncertainty_acs.csv",
+      "rows": 4,
+      "columns": 5,
+      "null_cells": 0,
+      "sha256": "366931f882d0ac45914b58ecb8c37c355bc1ccb1fe5b8dab6fd58237cefbf243"
+    },
+    {
+      "file": "nested_categories/nested_categories_acs.csv",
+      "rows": 2,
+      "columns": 23,
+      "null_cells": 0,
+      "sha256": "627a6f27e25b516b8211ac7978ecce0a3f261239306ed145071941d022dcee31"
+    },
+    {
+      "file": "area_chart/area_chart_data.csv",
+      "rows": 12,
+      "columns": 9,
+      "null_cells": 0,
+      "sha256": "d34aaec02404ed37ae703adceff58f1b7489dee2f0af848ae209c5c5a39b5294"
+    },
+    {
+      "file": "boxplot/boxplot_county_data.csv",
+      "rows": 613,
+      "columns": 12,
+      "null_cells": 0,
+      "sha256": "0fe01696ebade1bbe3f4509a12b5be21c590b0e7826e535c00707b3f0a512933"
+    },
+    {
+      "file": "bubble_chart/bubble_chart_data.csv",
+      "rows": 4,
+      "columns": 10,
+      "null_cells": 0,
+      "sha256": "16f07504f4459d5ece4114074a263ec1d235e596dbaf24e59724d818fbeb0322"
+    },
+    {
+      "file": "histogram/histogram_county_data.csv",
+      "rows": 359,
+      "columns": 12,
+      "null_cells": 0,
+      "sha256": "079f9f81de52913a0411a9d9ba6555666ea3abd622dec55372c988d5fd28cd3c"
+    },
+    {
+      "file": "line_graph/linegraph_acs_income_2024_dollars.csv",
+      "rows": 16,
+      "columns": 9,
+      "null_cells": 0,
+      "sha256": "36b200685ee1e5b851f5ca3f0c71a561b87f7e0f4771df869e5d1172415199cb"
+    },
+    {
+      "file": "population_pyramid/population_pyramid_acs.csv",
+      "rows": 36,
+      "columns": 7,
+      "null_cells": 0,
+      "sha256": "a0c414c003322cf90d81ace3382c083c58e7ddcaf96e15cd7f3d8bc237b6d40c"
+    },
+    {
+      "file": "scatter_plot/scatter_plot_data.csv",
+      "rows": 4,
+      "columns": 10,
+      "null_cells": 0,
+      "sha256": "16f07504f4459d5ece4114074a263ec1d235e596dbaf24e59724d818fbeb0322"
+    },
+    {
+      "file": "stacked_area/stacked_area_acs_data.csv",
+      "rows": 8,
+      "columns": 11,
+      "null_cells": 0,
+      "sha256": "68847dd2adccca05eb41dd62b6b6fd41bfa04ae3e76666cbe801d6c7683b2643"
+    }
+  ],
+  "layout_findings": [
+    {
+      "file": "bubble_chart/bubble_chart.png",
+      "finding": "Population legend circles overlap; separate size-legend symbols before publication."
+    },
+    {
+      "file": "nested_categories/nested_b03002.png",
+      "finding": "Legend covers part of the Florida bar; move legend outside the data region."
+    },
+    {
+      "file": "stacked_area/stacked_area_florida.png",
+      "finding": "Footer overlaps the horizontal-axis label; reserve footer space and move the legend away from the total line."
+    },
+    {
+      "file": "stacked_area/stacked_area_georgia.png",
+      "finding": "Footer overlaps the horizontal-axis label; reserve footer space and move the legend away from the total line."
+    }
+  ],
+  "png_visual_review_count": 12,
+  "source_asset_copies_identical": true,
+  "credential_url_scan_hits": [],
+  "metadata_findings": [
+    "Bubble and Scatter manifests retain live_census_api_execution=requires analyst run even though api_used=true and supplied notebook confirms the completed API run."
+  ],
+  "limitations": [
+    "Analyst-operated Colab execution is evidenced by the supplied notebook and manifests; the review did not make another live Census API query.",
+    "Arithmetic consistency is not an external audit of Census source values or income conversion factors.",
+    "Four figure layouts need correction; rendered-page accessibility, assistive-technology review, required R coverage, publication, and an unfamiliar-maintainer exercise remain open.",
+    "The run manifest does not record an exact repository commit; code-version linkage must be retained at final handoff."
+  ]
+}

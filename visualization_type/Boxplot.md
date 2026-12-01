@@ -105,11 +105,11 @@ This graph is a good example of the following:
 
 **What this adds:** Adds computation checks and separates a distribution of county medians from household-level income distributions.
 
-**Run evidence:** The supplied November 10, 2026 run generated this example. Saved-data arithmetic and chart layout were reviewed for this package; published-page accessibility testing remains outstanding.
+**Run evidence:** The supplied November 30, 2026 Colab run generated this example. Saved-data arithmetic and chart layout were reviewed for this package; published-page accessibility testing remains outstanding.
 
 ![Boxplots summarize county median household-income estimates in Florida, Georgia, Texas and Virginia. Boxes show quartiles; whiskers use the 1.5 times IQR rule and circles identify counties beyond the whiskers. These are county medians, not household incomes.]({{ '/assets/examples/boxplot/boxplot_acs.png' | relative_url }})
 
-**Source and interpretation:** U.S. Census Bureau, 2020–2024 ACS 5-Year Estimates, Detailed Table B19013, county median household-income estimates in 2024 dollars. Counties and county equivalents each receive equal weight. The supplied run completed November 10, 2026 (UTC).
+**Source and interpretation:** U.S. Census Bureau, 2020–2024 ACS 5-Year Estimates, Detailed Table B19013, county median household-income estimates in 2024 dollars. Counties and county equivalents each receive equal weight. The supplied run completed December 1, 2026 at 03:43 UTC (November 30, 10:43 p.m. Eastern Time).
 
 The export includes 613 valid county or county-equivalent estimates with no excluded income estimates. Quartiles use linear interpolation (type 7); whiskers end at observed values within 1.5 × IQR fences. County MOEs are retained in the CSV and are not confidence limits for the plotted quartiles. Virginia includes independent cities as county equivalents.
 
@@ -144,7 +144,7 @@ Give each valid county equal weight. Retain source MOEs separately from the comp
 
 Use the [supplied Python implementation]({{ '/ACS_Examples_Builder/examples/python/04_distributions/boxplot.py' | relative_url }}) and the [ACS example runner]({{ '/ACS_Examples_Builder/build_acs_examples.py' | relative_url }}). The runner maps this page to job `boxplot`. Its dependencies are listed in [requirements.txt]({{ '/ACS_Examples_Builder/requirements.txt' | relative_url }}). Confirm supported input options in the implementation and its accompanying README.
 
-The [executed notebook]({{ '/review/evidence/RUN_ALL_ACS_EXAMPLES_v03_executed.ipynb' | relative_url }}) contains saved outputs from the supplied ACS run. The [run status CSV]({{ '/review/evidence/ACS_Actual_Results/execution_status.csv' | relative_url }}) records generated results. The notebook produces the ACS additions; it does not recreate the historical Census illustrations.
+The [executed notebook]({{ '/review/evidence/validation_20261201_034300_389013_UTC/executed_notebook.ipynb' | relative_url }}) contains saved outputs from the supplied ACS run. The [run status CSV]({{ '/review/evidence/validation_20261201_034300_389013_UTC/execution_status.csv' | relative_url }}) records generated results. The notebook produces the ACS additions; it does not recreate the historical Census illustrations.
 
 #### Run this example
 

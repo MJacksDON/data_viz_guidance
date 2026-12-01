@@ -2,7 +2,7 @@ name: Validate ten-page ACS toolkit
 
 on:
   push:
-    branches: ["maya-toolkit-week7-readiness"]
+    branches: ["maya-toolkit-week7-readiness", "maya-week8-demo"]
   pull_request:
     paths:
       - "ACS_Examples_Builder/**"

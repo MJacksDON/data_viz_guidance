@@ -6,7 +6,15 @@ permalink: toolkit-readiness.html
 
 # Ten-page toolkit readiness and handoff
 
-## Version and scope
+## Current Week 8 demonstration candidate
+
+The supplied November 30, 2026 Colab run (December 1, 03:43 UTC) generated ten jobs with zero failures and twelve PNGs. Its complete Nested Categories export supports eight additional raw-count checks; the repository verifier now passes 24 checks. The original executed notebook and results ZIP are preserved in `review/evidence/validation_20261201_034300_389013_UTC/`.
+
+The four observed layout defects have been corrected in the chart generators and the saved demonstration figures. CSV hashes did not change during layout replay. Bubble/Scatter execution metadata now reflects the actual source mode. Matching guidance provenance, reviewed tables and notebook links have been refreshed. See [the demonstration instructions](../WEEK8_DEMO_START_HERE.md) and [offline gallery](WEEK8_DEMO.html).
+
+PR #15 was merged into the sponsor repository before the later notebook and output corrections. This demonstration candidate is a subsequent fork version; it does not establish sponsor-site deployment. Analyst Colab execution is complete; unfamiliar-maintainer reproduction, rendered-page accessibility/assistive-technology review, required R coverage and final sponsor acceptance remain open. The sections below retain the earlier readiness history; statements about the old missing raw fields and PR submission are historical.
+
+## Historical Week 7 baseline and scope
 
 This follow-up starts from sponsor commit `1d863434f33b825ba02692e64f8bd2b9ac9ac2af`. Maya's initial ten-page contribution was merged in [PR #11](https://github.com/emolfino-census/data_viz_guidance/pull/11), merge commit `5df855a2766f2af6838538b3865b163b86e733a0`. All ten assigned page blobs at the inspected sponsor baseline match the merged contribution. Newer shared site/team changes are retained by starting from sponsor main.
 

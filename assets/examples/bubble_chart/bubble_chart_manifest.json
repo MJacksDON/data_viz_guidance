@@ -31,10 +31,16 @@
     "moe_for_derived_ratio_claimed": false
   },
   "manual_accessibility_verification": "NOT PERFORMED",
-  "live_census_api_execution": "requires analyst run",
+  "live_census_api_execution": "completed",
   "input_mode": "api",
   "source_file": null,
   "api_used": true,
   "user_provided_data": false,
-  "input_schema": "Census raw or normalized"
+  "input_schema": "Census raw or normalized",
+  "execution_evidence": "validation_20261201_034300_389013_UTC (supplied executed notebook and run manifest)",
+  "layout_replay": {
+    "uses_saved_values": true,
+    "api_called": false,
+    "record": "review/ACS_LAYOUT_REVIEW.json"
+  }
 }

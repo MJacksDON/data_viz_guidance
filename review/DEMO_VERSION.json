@@ -1,0 +1,12 @@
+{
+  "candidate": "W8-DEMO-RC1",
+  "branch": "maya-week8-demo",
+  "source_base_commit": "aa4eb83bafce15d1e363df3f00e02ca69aeacd3d",
+  "analyst_run": "validation_20261201_034300_389013_UTC",
+  "stage": "demonstration candidate; sponsor publication and accessibility acceptance remain open",
+  "original_run_files": {
+    "executed_notebook.ipynb": "b04c2f578b7a3340e12861971288ee72eacadd5e50e72d0a14bcdc25d245593d",
+    "original_results.zip": "3509c07318e6bbed45fa531d14d91839e2af9d8344b16947fa08b0388dde5641"
+  },
+  "demonstration_entry": "review/WEEK8_DEMO.html"
+}

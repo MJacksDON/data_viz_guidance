@@ -1,5 +1,6 @@
 {
-  "data_source": "Supplied November 10, 2026 run; saved CSVs only; no API query",
+  "review_utc": "2026-12-01T04:14:43.391086+00:00",
+  "data_source": "Saved analyst Colab run validation_20261201_034300_389013_UTC; no new API query",
   "figures_rebuilt": [
     "bubble_chart/bubble_chart",
     "nested_categories/nested_b03002",
@@ -7,13 +8,26 @@
     "stacked_area/stacked_area_georgia"
   ],
   "changes": [
-    "Separate labels and legends from plotted marks",
-    "Reserve footer space",
-    "Use shared zero-based population scale for the two stacked-area charts"
+    "Separate bubble size-key symbols",
+    "Move origin legend above bars",
+    "Reserve stacked-area footer space and move legend above plot",
+    "Use common zero-based scale for selected stacked-area states"
   ],
   "data_values_changed": false,
-  "python": "3.12.14",
-  "pandas": "2.2.3",
-  "matplotlib": "3.10.8",
+  "csv_sha256": {
+    "bubble_chart/bubble_chart_data.csv": "16f07504f4459d5ece4114074a263ec1d235e596dbaf24e59724d818fbeb0322",
+    "nested_categories/nested_categories_acs.csv": "627a6f27e25b516b8211ac7978ecce0a3f261239306ed145071941d022dcee31",
+    "stacked_area/stacked_area_acs_data.csv": "68847dd2adccca05eb41dd62b6b6fd41bfa04ae3e76666cbe801d6c7683b2643"
+  },
+  "generator_sha256": {
+    "ACS_Examples_Builder/examples/python/01_bubble_scatter/bubble_chart.py": "8a54d790dffcf14b1938e6361acb6fc9d2e4964c9b8bae2003fdc664ef190857",
+    "ACS_Examples_Builder/examples/python/03_components/nested_categories.py": "a74603262ca56c0aaaeea270a6d00445219a90b5881275bf8a409b860dbc1ade",
+    "ACS_Examples_Builder/examples/python/02_time_series/stacked_area.py": "5ab49dbc1f58783c2c59e306f0d8bb5f1f1006b719dc53a60af79aff2335135e"
+  },
+  "render_environment": {
+    "python": "3.12.14",
+    "pandas": "2.2.3",
+    "matplotlib": "3.10.8"
+  },
   "manual_published_page_accessibility": "not performed"
 }

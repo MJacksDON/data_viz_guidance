@@ -9,10 +9,12 @@ import json
 import os
 import platform
 from pathlib import Path
+from matplotlib.ticker import StrMethodFormatter
 
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+plt.rcParams['svg.fonttype']='none'
 import numpy as np
 import pandas as pd
 import requests
@@ -86,38 +88,35 @@ def prepare(data, states):
 
 
 def draw_chart(frame, out):
-    fig, ax = plt.subplots(figsize=(10.5, 7.3))
-    values = frame.sort_values('total_population', ascending=False)
-    population = values['total_population'].to_numpy(float)
-    # Matplotlib scatter s=MARKER AREA in points^2. Thus s is LINEAR in population.
-    max_marker_area = 1700
-    areas = population / population.max() * max_marker_area
-    ax.scatter(values['median_household_income_usd'], values['poverty_percent'],
-               s=areas, facecolor='#b9d8e7', edgecolor='#173c59', linewidth=1.3, alpha=.75)
-    for _, row in values.iterrows():
-        ax.annotate(row['state'], (row['median_household_income_usd'],row['poverty_percent']),
-                    xytext=(5, 5),textcoords='offset points',fontsize=9,color='#162c3c')
-    ax.set(xlabel='Median household income (2024 dollars)',
-           ylabel='People below poverty threshold (% of poverty-status universe)',
-           title='State median household income, poverty percentage, and population (2024 ACS)')
-    ax.grid(alpha=.23, linestyle=':')
+    b = frame.sort_values('total_population', ascending=False)
+    fig, ax = plt.subplots(figsize=(11, 7.5))
+    fig.subplots_adjust(left=.11, right=.97, top=.88, bottom=.20)
+    area = b.total_population / b.total_population.max() * 1050
+    ax.scatter(b.median_household_income_usd, b.poverty_percent, s=area,
+               color='#B7D3DF', edgecolor='#174C67', linewidth=1.3)
+    offsets = {'Florida':(-12, -23), 'Georgia':(20, -10), 'Texas':(8, 18), 'Virginia':(-16, 15)}
+    for _, r in b.iterrows():
+        ax.annotate(r.state, (r.median_household_income_usd, r.poverty_percent),
+                    xytext=offsets.get(r.state, (8, 12)), textcoords='offset points',
+                    ha='right' if r.state in ['Florida', 'Virginia'] else 'left',
+                    color='#162C3C', fontsize=11)
+    for value in [5_000_000, 15_000_000, 30_000_000]:
+        ax.scatter([], [], s=value/b.total_population.max()*1050,
+                   color='#B7D3DF', edgecolor='#174C67', label=f'{value/1e6:g} million people')
+    ax.legend(title='Bubble area: total population', loc='upper right',
+              handleheight=2.7, labelspacing=1.4, borderpad=1)
+    ax.set(xlim=(max(0, b.median_household_income_usd.min()*.84), b.median_household_income_usd.max()*1.06),
+           ylim=(0, max(18, b.poverty_percent.max()*1.35)), xlabel='Median household income (2024 dollars)',
+           ylabel='Below poverty threshold (% of poverty-status universe)',
+           title='Income, poverty percentage and population — 2024 ACS 1-Year')
+    ax.xaxis.set_major_formatter(StrMethodFormatter('${x:,.0f}'))
+    ax.grid(axis='y', color='#D5D5D5', linewidth=.6)
     ax.set_axisbelow(True)
-    ax.set_xlim(left=max(0, values['median_household_income_usd'].min()*.86))
-    ax.set_ylim(bottom=0, top=max(1, values['poverty_percent'].max()*1.27))
-    # A quantitative size key based on the same marker-area mapping.
-    sizes = [5_000_000, 15_000_000, 30_000_000]
-    for size in sizes:
-        ax.scatter([], [], s=size / population.max() * max_marker_area,
-                   facecolor='#b9d8e7',edgecolor='#173c59',alpha=.75,
-                   label=f'{size/1_000_000:g} million people')
-    ax.legend(title='Bubble area represents total population', loc='upper right',
-              frameon=True, labelspacing=1.3, borderpad=1)
-    fig.text(.5, .012,'2024 ACS 1-year B19013, B17001, B01003. Poverty percentage is a derived point estimate; '
-             'see accompanying table for published estimate MOEs. Correlation is not causation.',
-             ha='center',fontsize=8,wrap=True)
-    fig.tight_layout(rect=[0,.05,1,1])
-    fig.savefig(out/'bubble_chart.png', dpi=180, bbox_inches='tight')
-    fig.savefig(out/'bubble_chart.svg', bbox_inches='tight')
+    fig.text(.11, .065, 'Source: U.S. Census Bureau, 2024 ACS 1-Year, B19013, B17001 and B01003.\n'
+             'Poverty percentage is derived. Published income/count MOEs are in the table; no ratio MOE is calculated.\n'
+             f'Bubble area is proportional to population. {len(b)} state estimates do not establish causation.', fontsize=9)
+    for extension in ['png', 'svg']:
+        fig.savefig(out/f'bubble_chart.{extension}', dpi=180, facecolor='white')
     plt.close(fig)
 
 
@@ -161,7 +160,7 @@ def save_outputs(df, out, states):
               'python':platform.python_version(),'pandas':pd.__version__,
               'matplotlib':matplotlib.__version__,'checks':checks,
               'manual_accessibility_verification':'NOT PERFORMED',
-              'live_census_api_execution':'requires analyst run'}
+              'live_census_api_execution':'not recorded by save_outputs; run sets actual input mode'}
     (out/'bubble_chart_manifest.json').write_text(json.dumps(manifest,indent=2),encoding='utf-8')
     return checks
 
@@ -247,6 +246,7 @@ def run(*, source='csv', input_file=None, dataframe=None, states=None,
                      'input_mode': source,
                      'source_file': str(Path(input_file).name) if input_file else None,
                      'api_used': source == 'api',
+                     'live_census_api_execution': 'completed' if source == 'api' else 'not used',
                      'user_provided_data': source != 'api',
                      'input_schema': 'Census raw or normalized',
                      'manual_accessibility_verification': 'NOT PERFORMED'})

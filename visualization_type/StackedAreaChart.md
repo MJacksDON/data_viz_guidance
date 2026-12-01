@@ -107,13 +107,13 @@ This chart is a good example of the following:
 
 **What this adds:** Adds explicit partition checks and distinguishes magnitude from 100% composition.
 
-**Run evidence:** The supplied November 10, 2026 run generated this example. Saved-data arithmetic and chart layout were reviewed for this package; published-page accessibility testing remains outstanding.
+**Run evidence:** The supplied November 30, 2026 Colab run generated this example. Saved-data arithmetic and chart layout were reviewed for this package; published-page accessibility testing remains outstanding.
 
 ![Florida stacked population estimates from 2021 to 2024: male is the lower solid band and female the upper hatched band. Total population rises from 21,781,128 to 23,372,215. The axis spans 0 to 25 million.]({{ '/assets/examples/stacked_area/stacked_area_florida.png' | relative_url }})
 
 ![Georgia stacked population estimates from 2021 to 2024: male is the lower solid band and female the upper hatched band. Total population rises from 10,799,566 to 11,180,878. The axis spans 0 to 25 million, matching Florida.]({{ '/assets/examples/stacked_area/stacked_area_georgia.png' | relative_url }})
 
-**Source and interpretation:** U.S. Census Bureau, 2021–2024 ACS 1-Year Estimates, Detailed Table B01001. The published male and female estimates form an exclusive and exhaustive partition of each state-year total. The supplied run completed November 10, 2026 (UTC).
+**Source and interpretation:** U.S. Census Bureau, 2021–2024 ACS 1-Year Estimates, Detailed Table B01001. The published male and female estimates form an exclusive and exhaustive partition of each state-year total. The supplied run completed December 1, 2026 at 03:43 UTC (November 30, 10:43 p.m. Eastern Time).
 
 Both figures use a common 0–25 million scale. The total is the top boundary; each category’s count is its band thickness. This is a count display, not a 100% composition chart. Published sex-category count MOEs remain in the table; changes have not been significance-tested.
 
@@ -152,7 +152,7 @@ Validate B01001_002E + B01001_026E = B01001_001E for each valid state/year. Thes
 
 Use the [supplied Python implementation]({{ '/ACS_Examples_Builder/examples/python/02_time_series/stacked_area.py' | relative_url }}) and the [ACS example runner]({{ '/ACS_Examples_Builder/build_acs_examples.py' | relative_url }}). The runner maps this page to job `stacked_area`. Its dependencies are listed in [requirements.txt]({{ '/ACS_Examples_Builder/requirements.txt' | relative_url }}). Confirm supported input options in the implementation and its accompanying README.
 
-The [executed notebook]({{ '/review/evidence/RUN_ALL_ACS_EXAMPLES_v03_executed.ipynb' | relative_url }}) contains saved outputs from the supplied ACS run. The [run status CSV]({{ '/review/evidence/ACS_Actual_Results/execution_status.csv' | relative_url }}) records generated results. The notebook produces the ACS additions; it does not recreate the historical Census illustrations.
+The [executed notebook]({{ '/review/evidence/validation_20261201_034300_389013_UTC/executed_notebook.ipynb' | relative_url }}) contains saved outputs from the supplied ACS run. The [run status CSV]({{ '/review/evidence/validation_20261201_034300_389013_UTC/execution_status.csv' | relative_url }}) records generated results. The notebook produces the ACS additions; it does not recreate the historical Census illustrations.
 
 #### Run this example
 

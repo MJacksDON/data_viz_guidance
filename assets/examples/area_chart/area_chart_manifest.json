@@ -14,7 +14,7 @@
     2023,
     2024
   ],
-  "output_directory": "/content/ACS_Examples_Builder/acs_generated_examples/outputs/area_chart",
+  "output_directory": "/content/data_viz_guidance-maya-toolkit-week7-readiness/ACS_Examples_Builder/toolkit_runs/validation_20261201_034300_389013_UTC/outputs/area_chart",
   "python": "3.13.18",
   "pandas": "2.2.3",
   "matplotlib": "3.10.0",

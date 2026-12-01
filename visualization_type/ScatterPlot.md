@@ -130,11 +130,11 @@ This plot is a good example of the following:
 
 **What this adds:** Demonstrates how a two-variable display differs from the three-variable bubble display without changing x/y meaning.
 
-**Run evidence:** The supplied November 10, 2026 run generated this example. Saved-data arithmetic and chart layout were reviewed for this package; published-page accessibility testing remains outstanding.
+**Run evidence:** The supplied November 30, 2026 Colab run generated this example. Saved-data arithmetic and chart layout were reviewed for this package; published-page accessibility testing remains outstanding.
 
 ![Four equal-sized labeled points compare state median household income with the percentage below poverty threshold in 2024. Virginia has the highest income and lowest poverty point estimate among the four selected states. Equal marker areas carry no population encoding.]({{ '/assets/examples/scatter_plot/scatter_plot.png' | relative_url }})
 
-**Source and interpretation:** U.S. Census Bureau, 2024 ACS 1-Year Estimates, Detailed Tables B19013 and B17001. Poverty percentage = 100 × below-poverty count / poverty-status universe; income is in 2024 dollars. The supplied run completed November 10, 2026 (UTC).
+**Source and interpretation:** U.S. Census Bureau, 2024 ACS 1-Year Estimates, Detailed Tables B19013 and B17001. Poverty percentage = 100 × below-poverty count / poverty-status universe; income is in 2024 dollars. The supplied run completed December 1, 2026 at 03:43 UTC (November 30, 10:43 p.m. Eastern Time).
 
 The companion bubble chart has the same x/y values; this chart uses equal marker areas. Published income and poverty-count MOEs are retained in the data table, but no derived percentage MOE is calculated. A pattern across four selected states does not establish causation or a statistically significant relationship.
 
@@ -169,7 +169,7 @@ Require one x–y pair per included state. Derive poverty percentage as 100 × B
 
 Use the [supplied Python implementation]({{ '/ACS_Examples_Builder/examples/python/01_bubble_scatter/scatter_plot.py' | relative_url }}) and the [ACS example runner]({{ '/ACS_Examples_Builder/build_acs_examples.py' | relative_url }}). The runner maps this page to job `scatter_plot`. Its dependencies are listed in [requirements.txt]({{ '/ACS_Examples_Builder/requirements.txt' | relative_url }}). Confirm supported input options in the implementation and its accompanying README.
 
-The [executed notebook]({{ '/review/evidence/RUN_ALL_ACS_EXAMPLES_v03_executed.ipynb' | relative_url }}) contains saved outputs from the supplied ACS run. The [run status CSV]({{ '/review/evidence/ACS_Actual_Results/execution_status.csv' | relative_url }}) records generated results. The notebook produces the ACS additions; it does not recreate the historical Census illustrations.
+The [executed notebook]({{ '/review/evidence/validation_20261201_034300_389013_UTC/executed_notebook.ipynb' | relative_url }}) contains saved outputs from the supplied ACS run. The [run status CSV]({{ '/review/evidence/validation_20261201_034300_389013_UTC/execution_status.csv' | relative_url }}) records generated results. The notebook produces the ACS additions; it does not recreate the historical Census illustrations.
 
 #### Run this example
 

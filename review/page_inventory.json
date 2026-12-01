@@ -1,5 +1,5 @@
 {
-  "prepared": "2026-11-14",
+  "prepared": "2026-11-30",
   "assigned_pages": [
     {
       "page": "component/Uncertainty.md",
@@ -7,9 +7,9 @@
       "original_images": 6,
       "acs_job": "uncertainty",
       "python_source": "ACS_Examples_Builder/examples/python/03_components/uncertainty.py",
-      "acs_status": "Integrated supplied real-data output; saved-data arithmetic/layout reviewed; publication accessibility pending",
+      "acs_status": "Fresh analyst API run generated; 24 saved-data checks passed; four layouts corrected; published-page accessibility pending",
       "baseline_sha256": "88051fad064fd8a5f3bc5e501b1510050ae9b0351678b18e7510909a509f3fb5",
-      "combined_sha256": "e8e2fe05a381cf7182173b8d63d8acfd49323115b5d5f4769b7b6929c81c853a",
+      "combined_sha256": "4c2659e31bf9d4ae81c0ea0d9609b5f3cccb438d8de00c77aa885f6609f7dc21",
       "acs_images": [
         "assets/examples/uncertainty/uncertainty_acs.png"
       ],
@@ -24,9 +24,9 @@
       "original_images": 3,
       "acs_job": "nested_categories",
       "python_source": "ACS_Examples_Builder/examples/python/03_components/nested_categories.py",
-      "acs_status": "Integrated supplied real-data output; saved-data arithmetic/layout reviewed; publication accessibility pending",
+      "acs_status": "Fresh analyst API run generated; 24 saved-data checks passed; four layouts corrected; published-page accessibility pending",
       "baseline_sha256": "108834e7418bac285816f8ab46b8685b780433a61906c56c126a549176101705",
-      "combined_sha256": "e96b40f6e21f9424de68f7732b1f106d41493613ad8966539b951b0c16a2fcbb",
+      "combined_sha256": "7459dc940697b97197183173984175d525bc8ede2fdd69c9d53aed5b3af2b826",
       "acs_images": [
         "assets/examples/nested_categories/nested_b03002.png",
         "assets/examples/nested_categories/nested_dp03.png"
@@ -42,9 +42,9 @@
       "original_images": 2,
       "acs_job": "area_chart",
       "python_source": "ACS_Examples_Builder/examples/python/02_time_series/area_chart.py",
-      "acs_status": "Integrated supplied real-data output; saved-data arithmetic/layout reviewed; publication accessibility pending",
+      "acs_status": "Fresh analyst API run generated; 24 saved-data checks passed; four layouts corrected; published-page accessibility pending",
       "baseline_sha256": "21e77a17b25b55873e8cdb4d6655f8b509534875fcb862481cecac6dd247fd6a",
-      "combined_sha256": "14dce94200735d1da54cda1435fa6aa229610c8d26930ea4d6c5e16f5aaab1d9",
+      "combined_sha256": "0c7ab54b053fb110fc03bf043c13a9bf4f1e8a567fc82a04b74066ace6e34f2c",
       "acs_images": [
         "assets/examples/area_chart/area_chart.png"
       ],
@@ -59,9 +59,9 @@
       "original_images": 1,
       "acs_job": "boxplot",
       "python_source": "ACS_Examples_Builder/examples/python/04_distributions/boxplot.py",
-      "acs_status": "Integrated supplied real-data output; saved-data arithmetic/layout reviewed; publication accessibility pending",
+      "acs_status": "Fresh analyst API run generated; 24 saved-data checks passed; four layouts corrected; published-page accessibility pending",
       "baseline_sha256": "8db98b224e1a9e32fc1eba591abc715798c934b2d6b2922e47827cca10907596",
-      "combined_sha256": "c93f2f8f1860edf71cea267671c7606d0341a6556b7493508773ca6a0cb2ee21",
+      "combined_sha256": "d0b30de33f42d427157dc6dca2778cf6c93d55906c06a3c7154325b063cb3862",
       "acs_images": [
         "assets/examples/boxplot/boxplot_acs.png"
       ],
@@ -77,9 +77,9 @@
       "original_images": 2,
       "acs_job": "bubble_chart",
       "python_source": "ACS_Examples_Builder/examples/python/01_bubble_scatter/bubble_chart.py",
-      "acs_status": "Integrated supplied real-data output; saved-data arithmetic/layout reviewed; publication accessibility pending",
+      "acs_status": "Fresh analyst API run generated; 24 saved-data checks passed; four layouts corrected; published-page accessibility pending",
       "baseline_sha256": "2fd25e213b923d58298237613cee2845a5913404cc8a7d8fb239c5118d52095f",
-      "combined_sha256": "aad313b4e0b7d67d6a70f9dc3ce5c52e4a41ec3564de601066abb83e3f3987ff",
+      "combined_sha256": "8c7436e0dbc0066eb94998b93391da16e68a5e8965625e576aeb09905d8e134d",
       "acs_images": [
         "assets/examples/bubble_chart/bubble_chart.png"
       ],
@@ -94,9 +94,9 @@
       "original_images": 1,
       "acs_job": "histogram",
       "python_source": "ACS_Examples_Builder/examples/python/04_distributions/histogram.py",
-      "acs_status": "Integrated supplied real-data output; saved-data arithmetic/layout reviewed; publication accessibility pending",
+      "acs_status": "Fresh analyst API run generated; 24 saved-data checks passed; four layouts corrected; published-page accessibility pending",
       "baseline_sha256": "fea34848bbc263bb14e86f6b45087cc62ed1fa3af7be21bbe890c483084f417a",
-      "combined_sha256": "458c2093e4cda64e583f2fdc270442aeb12eb52b520b0e75878fa6e1038cb1dd",
+      "combined_sha256": "d42bdf6d221bc33bdb39b7bea46f3cdefd17f0f879cf8b7524f988a5a8bff459",
       "acs_images": [
         "assets/examples/histogram/histogram_acs.png"
       ],
@@ -113,9 +113,9 @@
       "original_images": 4,
       "acs_job": "line_graph",
       "python_source": "ACS_Examples_Builder/examples/python/02_time_series/line_graph.py",
-      "acs_status": "Integrated supplied real-data output; saved-data arithmetic/layout reviewed; publication accessibility pending",
+      "acs_status": "Fresh analyst API run generated; 24 saved-data checks passed; four layouts corrected; published-page accessibility pending",
       "baseline_sha256": "34463b366e8b3261877145dae4782c417450fb0168dab3818c419880658dc586",
-      "combined_sha256": "57413d1c2ab3a69134f928f1cbc5211fd3f827c1a0abf9b06e38a91c2ba551aa",
+      "combined_sha256": "77e2cfe288c5c675c06c0d11b72456b09074fed7cfcc371845966f9aaf86a508",
       "acs_images": [
         "assets/examples/line_graph/linegraph_acs_income.png"
       ],
@@ -130,9 +130,9 @@
       "original_images": 5,
       "acs_job": "population_pyramid",
       "python_source": "ACS_Examples_Builder/examples/python/03_components/population_pyramid.py",
-      "acs_status": "Integrated supplied real-data output; saved-data arithmetic/layout reviewed; publication accessibility pending",
+      "acs_status": "Fresh analyst API run generated; 24 saved-data checks passed; four layouts corrected; published-page accessibility pending",
       "baseline_sha256": "323ddcd113a61ce25bc397990dbad033cf7e47b781f03341895e2912ba60be8d",
-      "combined_sha256": "e556870033386bbcc0b44699df022c1f54d499a72103efd6ac38bda2805c746e",
+      "combined_sha256": "e2ab9ec419dc42b8b99ea09a538960adde326352b4a804a1260aef5810315d7f",
       "acs_images": [
         "assets/examples/population_pyramid/population_pyramid_acs.png"
       ],
@@ -147,9 +147,9 @@
       "original_images": 3,
       "acs_job": "scatter_plot",
       "python_source": "ACS_Examples_Builder/examples/python/01_bubble_scatter/scatter_plot.py",
-      "acs_status": "Integrated supplied real-data output; saved-data arithmetic/layout reviewed; publication accessibility pending",
+      "acs_status": "Fresh analyst API run generated; 24 saved-data checks passed; four layouts corrected; published-page accessibility pending",
       "baseline_sha256": "18c45789cfa2c53a45eff3dfa4a749d31566e8d3b787fa8012910ed44c4423a3",
-      "combined_sha256": "14c2549958df4a01363eeee1979fb7fca6bc46d4107e7f212ff829fd0b240d5c",
+      "combined_sha256": "69b47a8b2cc786232416990e6728335c55319951d4942205f9551db206c8ed58",
       "acs_images": [
         "assets/examples/scatter_plot/scatter_plot.png"
       ],
@@ -164,9 +164,9 @@
       "original_images": 1,
       "acs_job": "stacked_area",
       "python_source": "ACS_Examples_Builder/examples/python/02_time_series/stacked_area.py",
-      "acs_status": "Integrated supplied real-data output; saved-data arithmetic/layout reviewed; publication accessibility pending",
+      "acs_status": "Fresh analyst API run generated; 24 saved-data checks passed; four layouts corrected; published-page accessibility pending",
       "baseline_sha256": "2218a4616beb06e8f458ac64cfaa5d361891b3c62a49ca9449caa32efe42155d",
-      "combined_sha256": "e96d1d49dcc7cab82b6340fcd2bb37261705b4c3059754aff58bfd069ccd4b5b",
+      "combined_sha256": "5ad6a9e6601cfc1443050aba22792550875803f8c3fa182a8ea638d0959c1e86",
       "acs_images": [
         "assets/examples/stacked_area/stacked_area_florida.png",
         "assets/examples/stacked_area/stacked_area_georgia.png"

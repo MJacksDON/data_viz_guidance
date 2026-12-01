@@ -121,15 +121,15 @@ Example 3 displays non-mutually exclusive categories through a series of bar cha
 
 **What this adds:** Adds auditable category and denominator checks while preserving the original insurance and child-care discussions.
 
-**Run evidence:** The supplied November 10, 2026 run generated this example. Saved-data arithmetic and chart layout were reviewed for this package; published-page accessibility testing remains outstanding.
+**Run evidence:** The supplied November 30, 2026 Colab run generated this example. Saved-data arithmetic and chart layout were reviewed for this package; published-page accessibility testing remains outstanding.
 
 ![Two stacked bars show Hispanic or Latino and not Hispanic or Latino percentages totaling 100 percent in Florida and Georgia. Race subgroups are nested within origin groups and are not plotted.]({{ '/assets/examples/nested_categories/nested_b03002.png' | relative_url }})
 
 ![Separate bars show overlapping private and public health-insurance coverage in Florida and Georgia. The bars use the civilian noninstitutionalized population denominator and must not be added as a partition.]({{ '/assets/examples/nested_categories/nested_dp03.png' | relative_url }})
 
-**Source and interpretation:** U.S. Census Bureau, 2024 ACS 1-Year Estimates, Detailed Table B03002 and Data Profile DP03. B03002 percentages use total population; DP03 coverage percentages use the civilian noninstitutionalized population. The supplied run completed November 10, 2026 (UTC).
+**Source and interpretation:** U.S. Census Bureau, 2024 ACS 1-Year Estimates, Detailed Table B03002 and Data Profile DP03. B03002 percentages use total population; DP03 coverage percentages use the civilian noninstitutionalized population. The supplied run completed December 1, 2026 at 03:43 UTC (November 30, 10:43 p.m. Eastern Time).
 
-The origin display is an additive partition; the coverage display is not. The saved export contains percentages and a derived overlap count, but omits the raw B03002 child counts and DP03 coverage counts. Those raw fields are still needed for an independent audit of all category checks. The derived overlap is not a separately published estimate and has no calculated MOE.
+The origin display is an additive partition; the coverage display is not. The reviewed export retains all raw B03002 child counts and DP03 coverage counts, percentages, and the derived overlap count. Eight raw-category checks passed, including child reconciliation, denominator arithmetic, and overlap bounds. The derived overlap is not a separately published estimate and has no calculated MOE.
 
 **Selected values** (rounded for display; CSV retains exported precision):
 
@@ -156,7 +156,7 @@ Retrieve 2024 ACS 1-Year B03002 and its official metadata. Use `B03002_001E`, `B
 
 Use the [supplied Python implementation]({{ '/ACS_Examples_Builder/examples/python/03_components/nested_categories.py' | relative_url }}) and the [ACS example runner]({{ '/ACS_Examples_Builder/build_acs_examples.py' | relative_url }}). The runner maps this page to job `nested_categories`. Its dependencies are listed in [requirements.txt]({{ '/ACS_Examples_Builder/requirements.txt' | relative_url }}). Confirm supported input options in the implementation and its accompanying README.
 
-The [executed notebook]({{ '/review/evidence/RUN_ALL_ACS_EXAMPLES_v03_executed.ipynb' | relative_url }}) contains saved outputs from the supplied ACS run. The [run status CSV]({{ '/review/evidence/ACS_Actual_Results/execution_status.csv' | relative_url }}) records generated results. The notebook produces the ACS additions; it does not recreate the historical Census illustrations.
+The [executed notebook]({{ '/review/evidence/validation_20261201_034300_389013_UTC/executed_notebook.ipynb' | relative_url }}) contains saved outputs from the supplied ACS run. The [run status CSV]({{ '/review/evidence/validation_20261201_034300_389013_UTC/execution_status.csv' | relative_url }}) records generated results. The notebook produces the ACS additions; it does not recreate the historical Census illustrations.
 
 #### Run this example
 

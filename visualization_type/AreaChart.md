@@ -119,11 +119,11 @@ Source: FRED https://fred.stlouisfed.org/series/MEHOINUSA672N#
 
 **What this adds:** Provides a specifically non-stacked example and distinguishes counts from rates.
 
-**Run evidence:** The supplied November 10, 2026 run generated this example. Saved-data arithmetic and chart layout were reviewed for this package; published-page accessibility testing remains outstanding.
+**Run evidence:** The supplied November 30, 2026 Colab run generated this example. Saved-data arithmetic and chart layout were reviewed for this package; published-page accessibility testing remains outstanding.
 
 ![Three separate zero-based area panels show estimated people below poverty threshold in Florida, Georgia and Virginia from 2021 through 2024, using the same count scale. Source margins of error are available in the table.]({{ '/assets/examples/area_chart/area_chart.png' | relative_url }})
 
-**Source and interpretation:** U.S. Census Bureau, 2021–2024 ACS 1-Year Estimates, Detailed Table B17001, people below poverty threshold (B17001_002E). These are counts within the poverty-status universe, not poverty percentages. The supplied run completed November 10, 2026 (UTC).
+**Source and interpretation:** U.S. Census Bureau, 2021–2024 ACS 1-Year Estimates, Detailed Table B17001, people below poverty threshold (B17001_002E). These are counts within the poverty-status universe, not poverty percentages. The supplied run completed December 1, 2026 at 03:43 UTC (November 30, 10:43 p.m. Eastern Time).
 
 Each panel starts at zero and uses the same vertical scale. The shaded areas do not stack or add across states. Published count MOEs accompany the data; apparent changes have not been significance-tested.
 
@@ -160,7 +160,7 @@ Use B17001_001E as the poverty-status universe and B17001_002E as the count belo
 
 Use the [supplied Python implementation]({{ '/ACS_Examples_Builder/examples/python/02_time_series/area_chart.py' | relative_url }}) and the [ACS example runner]({{ '/ACS_Examples_Builder/build_acs_examples.py' | relative_url }}). The runner maps this page to job `area_chart`. Its dependencies are listed in [requirements.txt]({{ '/ACS_Examples_Builder/requirements.txt' | relative_url }}). Confirm supported input options in the implementation and its accompanying README.
 
-The [executed notebook]({{ '/review/evidence/RUN_ALL_ACS_EXAMPLES_v03_executed.ipynb' | relative_url }}) contains saved outputs from the supplied ACS run. The [run status CSV]({{ '/review/evidence/ACS_Actual_Results/execution_status.csv' | relative_url }}) records generated results. The notebook produces the ACS additions; it does not recreate the historical Census illustrations.
+The [executed notebook]({{ '/review/evidence/validation_20261201_034300_389013_UTC/executed_notebook.ipynb' | relative_url }}) contains saved outputs from the supplied ACS run. The [run status CSV]({{ '/review/evidence/validation_20261201_034300_389013_UTC/execution_status.csv' | relative_url }}) records generated results. The notebook produces the ACS additions; it does not recreate the historical Census illustrations.
 
 #### Run this example
 

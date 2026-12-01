@@ -117,11 +117,11 @@ The following examples are retained from the Census guidance. Their datasets, pe
 
 **What this adds:** Adds reproducible age aggregation, total reconciliation and consistent mirrored scales.
 
-**Run evidence:** The supplied November 10, 2026 run generated this example. Saved-data arithmetic and chart layout were reviewed for this package; published-page accessibility testing remains outstanding.
+**Run evidence:** The supplied November 30, 2026 Colab run generated this example. Saved-data arithmetic and chart layout were reviewed for this package; published-page accessibility testing remains outstanding.
 
 ![Florida population pyramid for the 2024 ACS: male estimates extend left and female estimates right, from ages 0–4 at the bottom to 85 and older at the top. Both sides show percentages of the same total population, with a symmetric scale.]({{ '/assets/examples/population_pyramid/population_pyramid_acs.png' | relative_url }})
 
-**Source and interpretation:** U.S. Census Bureau, 2024 ACS 1-Year Estimates, Detailed Table B01001, Florida. Published age-by-sex counts are aggregated into five-year bands through 80–84 and an open-ended 85+ band. The supplied run completed November 10, 2026 (UTC).
+**Source and interpretation:** U.S. Census Bureau, 2024 ACS 1-Year Estimates, Detailed Table B01001, Florida. Published age-by-sex counts are aggregated into five-year bands through 80–84 and an open-ended 85+ band. The supplied run completed December 1, 2026 at 03:43 UTC (November 30, 10:43 p.m. Eastern Time).
 
 Both sides use the whole-population denominator of 23,372,215. Aggregated male counts total 11,488,598 and female counts total 11,883,617; the combined shares sum to 100%. Left-side geometry is negative only for drawing: source counts and printed shares remain nonnegative. These use the source table’s published sex categories; the chart does not display age-cell uncertainty.
 
@@ -154,7 +154,7 @@ Use the mapping below to construct mutually exclusive five-year age bands. Recon
 
 Use the [supplied Python implementation]({{ '/ACS_Examples_Builder/examples/python/03_components/population_pyramid.py' | relative_url }}) and the [ACS example runner]({{ '/ACS_Examples_Builder/build_acs_examples.py' | relative_url }}). The runner maps this page to job `population_pyramid`. Its dependencies are listed in [requirements.txt]({{ '/ACS_Examples_Builder/requirements.txt' | relative_url }}). Confirm supported input options in the implementation and its accompanying README.
 
-The [executed notebook]({{ '/review/evidence/RUN_ALL_ACS_EXAMPLES_v03_executed.ipynb' | relative_url }}) contains saved outputs from the supplied ACS run. The [run status CSV]({{ '/review/evidence/ACS_Actual_Results/execution_status.csv' | relative_url }}) records generated results. The notebook produces the ACS additions; it does not recreate the historical Census illustrations.
+The [executed notebook]({{ '/review/evidence/validation_20261201_034300_389013_UTC/executed_notebook.ipynb' | relative_url }}) contains saved outputs from the supplied ACS run. The [run status CSV]({{ '/review/evidence/validation_20261201_034300_389013_UTC/execution_status.csv' | relative_url }}) records generated results. The notebook produces the ACS additions; it does not recreate the historical Census illustrations.
 
 #### Run this example
 

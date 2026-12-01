@@ -198,11 +198,11 @@ These examples are just a starting point for visualizing uncertainty. The field 
 
 **What this adds:** Makes estimate/MOE pairing, interval arithmetic and the limits of visual significance judgments reproducible.
 
-**Run evidence:** The supplied November 10, 2026 run generated this example. Saved-data arithmetic and chart layout were reviewed for this package; published-page accessibility testing remains outstanding.
+**Run evidence:** The supplied November 30, 2026 Colab run generated this example. Saved-data arithmetic and chart layout were reviewed for this package; published-page accessibility testing remains outstanding.
 
 ![Median household-income estimates with 90 percent intervals for Florida, Georgia, Texas and Virginia; exact estimates, margins of error and endpoints are in the accompanying table.]({{ '/assets/examples/uncertainty/uncertainty_acs.png' | relative_url }})
 
-**Source and interpretation:** U.S. Census Bureau, 2024 ACS 1-Year Estimates, Detailed Table B19013. Income is in 2024 dollars. Each interval is the published estimate ± its published 90% MOE. The supplied run completed November 10, 2026 (UTC).
+**Source and interpretation:** U.S. Census Bureau, 2024 ACS 1-Year Estimates, Detailed Table B19013. Income is in 2024 dollars. Each interval is the published estimate ± its published 90% MOE. The supplied run completed December 1, 2026 at 03:43 UTC (November 30, 10:43 p.m. Eastern Time).
 
 Virginia has the largest point estimate in this four-state display. Interval overlap is not a substitute for a statistical test; no significance test was performed.
 
@@ -235,7 +235,7 @@ ACS published MOEs use a 90% confidence level; the corresponding normal-approxim
 
 Use the [supplied Python implementation]({{ '/ACS_Examples_Builder/examples/python/03_components/uncertainty.py' | relative_url }}) and the [ACS example runner]({{ '/ACS_Examples_Builder/build_acs_examples.py' | relative_url }}). The runner maps this page to job `uncertainty`. Its dependencies are listed in [requirements.txt]({{ '/ACS_Examples_Builder/requirements.txt' | relative_url }}). Confirm supported input options in the implementation and its accompanying README.
 
-The [executed notebook]({{ '/review/evidence/RUN_ALL_ACS_EXAMPLES_v03_executed.ipynb' | relative_url }}) contains saved outputs from the supplied ACS run. The [run status CSV]({{ '/review/evidence/ACS_Actual_Results/execution_status.csv' | relative_url }}) records generated results. The notebook produces the ACS additions; it does not recreate the historical Census illustrations.
+The [executed notebook]({{ '/review/evidence/validation_20261201_034300_389013_UTC/executed_notebook.ipynb' | relative_url }}) contains saved outputs from the supplied ACS run. The [run status CSV]({{ '/review/evidence/validation_20261201_034300_389013_UTC/execution_status.csv' | relative_url }}) records generated results. The notebook produces the ACS additions; it does not recreate the historical Census illustrations.
 
 #### Run this example
 

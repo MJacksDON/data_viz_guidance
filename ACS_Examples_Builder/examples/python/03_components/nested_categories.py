@@ -7,6 +7,7 @@ import pandas as pd
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+plt.rcParams['svg.fonttype']='none'
 from common.data_input import load,require_numeric,InputError
 from common.publish import prepare,table_and_manifest
 import requests,os
@@ -25,6 +26,33 @@ def _profile(year,states):
     if not isinstance(payload,list) or len(payload)<2:raise InputError('Empty profile response')
     f=pd.DataFrame(payload[1:],columns=payload[0]);f=f[f.NAME.isin(states)].copy()
     return f[['NAME',*D]]
+
+def draw_origin_chart(frame, out):
+    n = frame
+    fig, ax = plt.subplots(figsize=(10.5, max(5.5, .65*len(n)+3)))
+    fig.subplots_adjust(left=.12, right=.97, top=.78, bottom=.25)
+    y = np.arange(len(n))
+    ax.barh(y, n.not_hispanic_pct, color='#174C67', label='Not Hispanic or Latino')
+    ax.barh(y, n.hispanic_pct, left=n.not_hispanic_pct, color='#E1B66D',
+            edgecolor='#513715', hatch='///', label='Hispanic or Latino')
+    for i, r in enumerate(n.itertuples(index=False)):
+        ax.text(r.not_hispanic_pct/2, i, f'{r.not_hispanic_pct:.2f}%',
+                color='white', ha='center', va='center', fontweight='bold')
+        ax.text(r.not_hispanic_pct+r.hispanic_pct/2, i, f'{r.hispanic_pct:.2f}%',
+                color='black', ha='center', va='center', fontweight='bold',
+                bbox={'facecolor':'#FBE8C5', 'edgecolor':'none', 'pad':2})
+    ax.set(yticks=y, yticklabels=n.NAME, xlim=(0,100), xlabel='Percent of total population',
+           title='Hispanic-origin groups form a 100% partition — 2024 ACS 1-Year')
+    ax.set_title('')
+    fig.suptitle('Hispanic-origin groups form a 100% partition — 2024 ACS 1-Year', y=.96)
+    ax.legend(loc='lower left', bbox_to_anchor=(0,1.02), ncol=2, fontsize=10)
+    fig.text(.12, .08, 'Source: U.S. Census Bureau, 2024 ACS 1-Year, B03002.\n'
+             'Race subgroups nested within the non-Hispanic group are not plotted.\n'
+             'Percentages are point estimates; this figure does not show sampling uncertainty.', fontsize=9)
+    for extension in ['png', 'svg']:
+        fig.savefig(out/f'nested_b03002.{extension}', dpi=180, facecolor='white')
+    plt.close(fig)
+
 
 def run(source='csv',input_file=None,dataframe=None,output_dir='./nested_outputs',states=None,year=2024):
     if year!=2024:raise InputError('This demonstration is documented for 2024 ACS 1-Year; verify variable definitions for other years')
@@ -50,12 +78,8 @@ def run(source='csv',input_file=None,dataframe=None,output_dir='./nested_outputs
     frame['overlap_count_derived']=frame.DP03_0097E+frame.DP03_0098E-frame.DP03_0096E
     if (frame.overlap_count_derived<0).any():raise InputError('DP03 published values imply negative coverage overlap; inspect definitions')
     out=prepare(output_dir);frame=frame.sort_values('NAME')
-    fig,ax=plt.subplots(figsize=(10,max(4,0.65*len(frame)+2)))
-    y=np.arange(len(frame));ax.barh(y,frame.not_hispanic_pct,label='Not Hispanic or Latino',color='#174C67')
-    ax.barh(y,frame.hispanic_pct,left=frame.not_hispanic_pct,label='Hispanic or Latino',color='#DCA34A',hatch='//')
-    ax.set_yticks(y,frame.NAME);ax.set_xlim(0,100);ax.set_xlabel('Percent of total population')
-    ax.set_title('Mutually exclusive Hispanic-origin groups (nested race categories not plotted)',loc='left');ax.legend(loc='lower right')
-    fig.tight_layout();fig.savefig(out/'nested_b03002.png',dpi=160);fig.savefig(out/'nested_b03002.svg');plt.close(fig)
+    draw_origin_chart(frame,out)
+    y=np.arange(len(frame))
     fig,ax=plt.subplots(figsize=(10,max(4,0.65*len(frame)+2)))
     ax.barh(y-.18,frame.private_pct,height=.32,color='#174C67',label='Private coverage')
     ax.barh(y+.18,frame.public_pct,height=.32,color='#B96C2A',hatch='//',label='Public coverage')

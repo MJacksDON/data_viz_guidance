@@ -147,11 +147,11 @@ This chart is a good example of the following:
 
 **What this adds:** Adds reproducible inflation handling, chronological spacing and source-to-chart checks.
 
-**Run evidence:** The supplied November 10, 2026 run generated this example. Saved-data arithmetic and chart layout were reviewed for this package; published-page accessibility testing remains outstanding.
+**Run evidence:** The supplied November 30, 2026 Colab run generated this example. Saved-data arithmetic and chart layout were reviewed for this package; published-page accessibility testing remains outstanding.
 
 ![Four lines with distinct markers and dash patterns show state median household-income estimates from 2021 through 2024 in constant 2024 dollars. Virginia is highest throughout; Florida rises from about 73,062 dollars to 77,735 dollars. Exact values and MOEs are in the table.]({{ '/assets/examples/line_graph/linegraph_acs_income.png' | relative_url }})
 
-**Source and interpretation:** U.S. Census Bureau, 2021–2024 ACS 1-Year Estimates, Detailed Table B19013. Estimates and 90% MOEs are converted to 2024 dollars using the chained ACS R-CPI-U-RS comparison factors recorded in the supplied manifest. The supplied run completed November 10, 2026 (UTC).
+**Source and interpretation:** U.S. Census Bureau, 2021–2024 ACS 1-Year Estimates, Detailed Table B19013. Estimates and 90% MOEs are converted to 2024 dollars using the chained ACS R-CPI-U-RS comparison factors recorded in the supplied manifest. The supplied run completed December 1, 2026 at 03:43 UTC (November 30, 10:43 p.m. Eastern Time).
 
 The table retains each release-year estimate, MOE and conversion factor. The endpoint summary below is rounded for reading; the CSV preserves precision. The vertical axis is truncated, so judge changes against its labeled dollar scale. No significance test was performed; ACS income reference periods may overlap.
 
@@ -190,7 +190,7 @@ Validate one record per state/year. Convert B19013_001E and valid B19013_001M to
 
 Use the [supplied Python implementation]({{ '/ACS_Examples_Builder/examples/python/02_time_series/line_graph.py' | relative_url }}) and the [ACS example runner]({{ '/ACS_Examples_Builder/build_acs_examples.py' | relative_url }}). The runner maps this page to job `line_graph`. Its dependencies are listed in [requirements.txt]({{ '/ACS_Examples_Builder/requirements.txt' | relative_url }}). Confirm supported input options in the implementation and its accompanying README.
 
-The [executed notebook]({{ '/review/evidence/RUN_ALL_ACS_EXAMPLES_v03_executed.ipynb' | relative_url }}) contains saved outputs from the supplied ACS run. The [run status CSV]({{ '/review/evidence/ACS_Actual_Results/execution_status.csv' | relative_url }}) records generated results. The notebook produces the ACS additions; it does not recreate the historical Census illustrations.
+The [executed notebook]({{ '/review/evidence/validation_20261201_034300_389013_UTC/executed_notebook.ipynb' | relative_url }}) contains saved outputs from the supplied ACS run. The [run status CSV]({{ '/review/evidence/validation_20261201_034300_389013_UTC/execution_status.csv' | relative_url }}) records generated results. The notebook produces the ACS additions; it does not recreate the historical Census illustrations.
 
 #### Run this example
 

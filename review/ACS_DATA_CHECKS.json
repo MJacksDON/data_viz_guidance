@@ -15,12 +15,19 @@
     "nested_coverage_percent_ranges": true,
     "boxplot_county_summaries": true,
     "histogram_counts_and_boundaries": true,
-    "boxplot_histogram_shared_counties_match": true
+    "boxplot_histogram_shared_counties_match": true,
+    "nested_required_raw_fields": true,
+    "nested_origin_counts_partition": true,
+    "nested_child_counts_reconcile": true,
+    "nested_origin_percentages_from_counts": true,
+    "nested_insurance_counts_reconcile": true,
+    "nested_coverage_percentages_from_counts": true,
+    "nested_overlap_identity": true,
+    "nested_overlap_bounds": true
   },
   "passed": true,
   "limitations": [
-    "Nested export omits raw B03002 children and raw DP03 coverage counts: full raw category and intersection checks cannot be independently rerun from saved CSV.",
-    "Checks establish arithmetic consistency of supplied files; no fresh API query or independent source audit performed.",
-    "Chart appearance, published-page accessibility, and R parity require separate review."
+    "Checks establish arithmetic consistency of saved files; no new API query or independent source audit performed.",
+    "Figure layouts, published-page accessibility, source-factor provenance, R parity and maintainer outcomes require separate evidence."
   ]
 }

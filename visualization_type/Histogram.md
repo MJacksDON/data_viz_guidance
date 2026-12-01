@@ -109,11 +109,11 @@ This chart could use the following improvements:
 
 **What this adds:** Adds reproducible binning, boundary-value checks and county-observation definitions.
 
-**Run evidence:** The supplied November 10, 2026 run generated this example. Saved-data arithmetic and chart layout were reviewed for this package; published-page accessibility testing remains outstanding.
+**Run evidence:** The supplied November 30, 2026 Colab run generated this example. Saved-data arithmetic and chart layout were reviewed for this package; published-page accessibility testing remains outstanding.
 
 ![Three histograms show county median household-income estimates for Florida, Georgia and Virginia, using common 10,000 dollar bins. Sample sizes are 67, 159 and 133 county or county-equivalent estimates respectively; the vertical count scales differ.]({{ '/assets/examples/histogram/histogram_acs.png' | relative_url }})
 
-**Source and interpretation:** U.S. Census Bureau, 2020–2024 ACS 5-Year Estimates, Detailed Table B19013, county median household-income estimates in 2024 dollars. One county or county equivalent is one observation. The supplied run completed November 10, 2026 (UTC).
+**Source and interpretation:** U.S. Census Bureau, 2020–2024 ACS 5-Year Estimates, Detailed Table B19013, county median household-income estimates in 2024 dollars. One county or county equivalent is one observation. The supplied run completed December 1, 2026 at 03:43 UTC (November 30, 10:43 p.m. Eastern Time).
 
 All panels use the same $10,000 bin edges. Bins include the lower boundary and exclude the upper boundary, except the final bin includes its upper endpoint. Counts reconcile to all 359 included observations, with none excluded. Vertical count scales differ, so compare bin locations and read counts from each axis or table. These are distributions of county medians, not household-level incomes; Virginia includes independent cities.
 
@@ -147,7 +147,7 @@ Keep one valid county estimate per geographic identifier. Identify the full 2020
 
 Use the [supplied Python implementation]({{ '/ACS_Examples_Builder/examples/python/04_distributions/histogram.py' | relative_url }}) and the [ACS example runner]({{ '/ACS_Examples_Builder/build_acs_examples.py' | relative_url }}). The runner maps this page to job `histogram`. Its dependencies are listed in [requirements.txt]({{ '/ACS_Examples_Builder/requirements.txt' | relative_url }}). Confirm supported input options in the implementation and its accompanying README.
 
-The [executed notebook]({{ '/review/evidence/RUN_ALL_ACS_EXAMPLES_v03_executed.ipynb' | relative_url }}) contains saved outputs from the supplied ACS run. The [run status CSV]({{ '/review/evidence/ACS_Actual_Results/execution_status.csv' | relative_url }}) records generated results. The notebook produces the ACS additions; it does not recreate the historical Census illustrations.
+The [executed notebook]({{ '/review/evidence/validation_20261201_034300_389013_UTC/executed_notebook.ipynb' | relative_url }}) contains saved outputs from the supplied ACS run. The [run status CSV]({{ '/review/evidence/validation_20261201_034300_389013_UTC/execution_status.csv' | relative_url }}) records generated results. The notebook produces the ACS additions; it does not recreate the historical Census illustrations.
 
 #### Run this example
 

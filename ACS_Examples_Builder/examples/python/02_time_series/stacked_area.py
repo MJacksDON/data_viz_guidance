@@ -15,6 +15,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 import requests
 import argparse
+import math
 from common.data_input import yearly_frames, source_description
 
 STATES = {'Alabama':'01','Alaska':'02','Arizona':'04','Arkansas':'05','California':'06',
@@ -104,20 +105,25 @@ def draw_and_save(df, state, out):
     years=d.year.to_numpy(dtype=int)
     male=d.B01001_002E.to_numpy(dtype=float)/1e6
     female=d.B01001_026E.to_numpy(dtype=float)/1e6
-    fig,ax=plt.subplots(figsize=(9.5,5.8),layout='constrained')
-    ax.fill_between(years,0,male,color='#23607B',alpha=0.95,label='Male')
-    ax.fill_between(years,male,male+female,color='#E2B26B',alpha=0.95,hatch='//',edgecolor='#71512C',linewidth=0.8,label='Female (hatched)')
-    ax.plot(years,male+female,color='#252525',linewidth=1.7,label='Total population')
-    ax.set(xlabel='ACS 1-year release year',ylabel='Estimated population (millions)',title=f'{state}: population by sex, {years.min()}–{years.max()}')
-    ax.set_ylim(bottom=0)
-    ax.set_xticks(years)
-    ax.grid(axis='y',alpha=0.26)
-    ax.legend(loc='upper left',frameon=True)
-    fig.text(0.01,0.01,'Source: U.S. Census Bureau, ACS 1-Year B01001. Counts are estimates; see accompanying MOE table.',fontsize=8)
+    # A shared zero-based scale permits comparison across the selected states.
+    upper=max(5, math.ceil(df.B01001_001E.max()/1e6/5)*5)
+    fig,ax=plt.subplots(figsize=(10,6.5))
+    fig.subplots_adjust(left=.11,right=.97,top=.81,bottom=.24)
+    ax.fill_between(years,0,male,color='#23607B',label='Male')
+    ax.fill_between(years,male,male+female,color='#E2B26B',hatch='///',edgecolor='#71512C',linewidth=1,label='Female (hatched)')
+    ax.plot(years,male+female,color='#252525',linewidth=1.5,label='Total population')
+    ax.set(xlabel='ACS 1-Year release year',ylabel='Estimated population (millions)',
+           xticks=years,xlim=(years.min(),years.max()),ylim=(0,upper))
+    fig.suptitle(f'{state}: population by sex — {years.min()}–{years.max()} ACS 1-Year',y=.96)
+    ax.legend(loc='lower left',bbox_to_anchor=(0,1.02),ncol=3,fontsize=10)
+    ax.grid(axis='y',color='#D5D5D5',linewidth=.6);ax.set_axisbelow(True)
+    fig.text(.11,.075,'Source: U.S. Census Bureau, ACS 1-Year, B01001.\n'
+             f'Male + female estimates reconcile to total each year. Selected states share a 0–{upper:g} million scale.\n'
+             'Published count MOEs are in the table; changes are not significance-tested.',fontsize=9)
     slug=state.lower().replace(' ','_')
     plt.rcParams['svg.fonttype']='none'
-    fig.savefig(out/f'stacked_area_{slug}.png',dpi=170)
-    fig.savefig(out/f'stacked_area_{slug}.svg')
+    fig.savefig(out/f'stacked_area_{slug}.png',dpi=180,facecolor='white')
+    fig.savefig(out/f'stacked_area_{slug}.svg',facecolor='white')
     plt.close(fig)
     starting=d.iloc[0]
     ending=d.iloc[-1]
