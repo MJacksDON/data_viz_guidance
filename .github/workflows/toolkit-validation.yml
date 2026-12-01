@@ -21,7 +21,7 @@ jobs:
   saved-data-and-code:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Record Python version
         run: python --version
       - name: Install Python dependencies
@@ -38,7 +38,7 @@ jobs:
   site-build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Build Jekyll site without deployment
         uses: actions/jekyll-build-pages@v1
         with:
