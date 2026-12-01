@@ -6,9 +6,10 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-
-    <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
-
+    <title>{% if page.title and page.title != site.title %}{{ page.title | escape }} | {% endif %}{{ site.title | escape }}</title>
+    
+<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+    
     <style>
       /* Sidebar styles that complement Cayman */
       body {
@@ -28,48 +29,29 @@
         z-index: 1000;
         overflow-y: auto;
       }
-
-      .custom-sidebar h3 {
-        font-size: 1.1rem;
-        color: #159957;
-        margin-bottom: 20px;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-      }
-
-      .custom-sidebar ul {
-        list-style: none;
-        margin: 0;
-        padding: 0;
-      }
-
-      .custom-sidebar li {
-        margin-bottom: 15px;
-      }
-
-      .custom-sidebar a {
-        text-decoration: none;
-        color: #1e6bb8;
-        font-size: 0.95rem;
-      }
-
-      .custom-sidebar a:hover {
-        text-decoration: underline;
-      }
-
-      .category-title {
-        color: #2e3532;
-        font-weight: bold;
-        display: block;
-        margin-top: 25px;
-        margin-bottom: 8px;
-        font-size: 0.9rem;
-      }
-
-      .sub-menu {
-        margin-left: 15px !important;
-        margin-top: 5px !important;
-      }
+      .main-content table th {
+  background-color: #f1f5f4;
+  color: #1b1b1b;
+  font-weight: 700;
+}
+      .main-content ul.task-list {
+  list-style: none;
+  padding-left: 0;
+}
+.main-content li.task-list-item {
+  list-style: none;
+}
+.main-content .task-list-item-checkbox {
+  margin-right: 0.5rem;
+}
+      .custom-sidebar h3 { font-size: 1.1rem; color: #159957; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px; }
+      .custom-sidebar ul { list-style: none; margin: 0; padding: 0; }
+      .custom-sidebar li { margin-bottom: 15px; }
+      .custom-sidebar a { text-decoration: none; color: #1e6bb8; font-size: 0.95rem; }
+      .custom-sidebar a:hover { text-decoration: underline; }
+      
+      .category-title { color: #2e3532; font-weight: bold; display: block; margin-top: 25px; margin-bottom: 8px; font-size: 0.9rem; }
+      .sub-menu { margin-left: 15px !important; margin-top: 5px !important; }
 
       /* Horizontal Tag Bar Styles */
       .tag-bar {
@@ -172,33 +154,32 @@
 
     <!-- Horizontal Tag Bar -->
     <nav class="tag-bar">
-      <span class="tag-bar-label">Explore Tags:</span>
-
-      {% comment %}
-        Initialize an empty array and collect every page's tags.
-      {% endcomment %}
-      {% assign all_tags = "" | split: "" %}
-
-      {% for p in site.pages %}
-        {% if p.tags %}
-          {% assign all_tags = all_tags | concat: p.tags %}
-        {% endif %}
-      {% endfor %}
-
-      {% comment %}
-        Deduplicate and sort the collected tags.
-      {% endcomment %}
-      {% assign all_tags = all_tags | uniq | sort %}
-
-      {% for tag_name in all_tags %}
-        {% if tag_name != "" and tag_name != nil %}
-          <a href="{{ site.baseurl }}/tags/{{ tag_name | slugify }}/"
-             class="tag-link">
-            {{ tag_name }}
-          </a>
-        {% endif %}
-      {% endfor %}
-    </nav>
+  <span class="tag-bar-label">Explore Tags:</span>
+  
+  {% comment %} 
+    Initialize an empty array and cleanly concatenate every page's tags to it.
+  {% endcomment %}
+  {% assign all_tags = "" | split: "" %}
+  
+  {% for p in site.pages %}
+    {% if p.tags %}
+      {% assign all_tags = all_tags | concat: p.tags %}
+    {% endif %}
+  {% endfor %}
+  
+  {% comment %} 
+    Now deduplicate and sort the cleanly flattened array.
+  {% endcomment %}
+  {% assign all_tags = all_tags | uniq | sort_natural %}
+  
+  {% for tag_name in all_tags %}
+    {% if tag_name != "" and tag_name != nil %}
+      <a href="{{ site.baseurl }}/tags/{{ tag_name | slugify }}/" class="tag-link">
+        {{ tag_name }}
+      </a>
+    {% endif %}
+  {% endfor %}
+</nav>
 
     <!-- Main Content -->
     <main id="content" class="main-content" role="main">
