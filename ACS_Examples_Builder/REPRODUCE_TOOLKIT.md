@@ -48,8 +48,8 @@ For fresh Census retrieval, follow the separate API instructions below.
 Clone or download the branch under review and keep its directory structure. Open a terminal in the repository root, where `_config.yml`, `assets`, `review`, and `ACS_Examples_Builder` are located. Use Python 3.10 or later.
 
 ```bash
-python -m pip install -r ACS_Examples_Builder/requirements.txt
-python ACS_Examples_Builder/build_acs_examples.py --dry-run
+python -m pip install -r
+ACS_Examples_Builder/examples/python/04_distributions/requirements.txt
 ```
 
 A dry run lists jobs without requesting data. It does not prove API access or successful chart generation. Use `python3` instead of `python` if required by your installation.
