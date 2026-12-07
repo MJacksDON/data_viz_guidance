@@ -52,7 +52,7 @@ Rscript ACS_Examples_Builder/examples/r/04_distributions/histogram.R --source cs
 python review/verify_histogram_r.py --output-root toolkit_runs/histogram_r_validation
 ```
 
-The verifier requires Python's distribution dependencies and an Rscript executable. Choose a new or empty validation folder. Read its report and the actual Actions job result; this does not establish R coverage for the other nine assigned pages.
+The verifier requires Python's distribution dependencies and an Rscript executable. Choose a new or empty validation folder. Read its report and the actual Actions job result. The [ten-page R guide]({{ '/toolkit-r.html' | relative_url }}) provides the other nine verified examples and an all-ten saved-data runner.
 
 
 ## 1. Start from a complete repository
@@ -129,7 +129,7 @@ The individual scripts support CSV/Excel inputs and Python DataFrames; these mod
 
 The static Boxplot and Histogram saved county inputs can be replayed directly using the distribution README. Other published result tables may need an explicit schema conversion to serve as input. Do not silently relabel a result table as a raw extract. Local input provenance, units, year, geography, denominators, and uncertainty remain the analyst's responsibility.
 
-The repository-level `RUN_ALL_ACS_EXAMPLES.ipynb` provides a packaged API workflow. Previously referenced per-chart notebooks are not bundled in these four Python folders. The Histogram now has a separately documented CSV/data.frame R counterpart; required R coverage for the other nine assigned pages remains to be resolved with the sponsor.
+The repository-level `RUN_ALL_ACS_EXAMPLES.ipynb` provides a packaged API workflow. Previously referenced per-chart notebooks are not bundled in these four Python folders. All ten assigned pages have separately documented CSV/data.frame R counterparts; see the [ten-page R guide]({{ '/toolkit-r.html' | relative_url }}). R API/Excel acquisition is not implemented.
 
 ## 6. Review the rendered site and hand off the contribution
 

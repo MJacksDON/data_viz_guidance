@@ -1,6 +1,6 @@
 # Combined Census guidance with executed ACS additions
 
-Prepared for Maya R. Jackson, November 14, 2026. Status: proposed sponsor-review contribution; publication checks remain.
+Prepared for Maya R. Jackson, November 14, 2026; R delivery updated December 7, 2026. Status: proposed sponsor-review contribution; publication checks remain.
 
 The ten assigned pages now display **28 original illustrations plus 12 ACS figures**. The original examples retain their varied datasets, dates and teaching purposes. ACS supplies a separate reproducible teaching workflow. All 28 original image files are active under their original filenames, and their bytes are unchanged.
 
@@ -31,7 +31,7 @@ The readable data tables add captions and explicit row/column header association
 
 - Review the published pages with assistive technology and complete contrast, noncolor, text resize/reflow, reading-order and keyboard checks where applicable. Original illustrations also require review; their preservation is not a conformance endorsement.
 - The nested-category CSV contains plotted percentages and a derived overlap count, but omits raw B03002 child counts and raw DP03 counts. Export those fields on the next run to support an independent audit of the full category arithmetic. The code contains category checks, but the export alone cannot rerun all of them. No MOE was calculated for the derived overlap.
-- Verified R counterparts and Python/R numerical agreement remain outstanding if required for the sponsor's accepted scope.
+- All ten assigned examples now have verified CSV/data.frame R counterparts. The [R guide](../ACS_Examples_Builder/examples/r/README.md) links sources, inputs, outputs, and executed Python/R evidence: 71 check groups for the nine additions plus 19 for Histogram. R API/Excel acquisition remains outside the delivered R scope; independent participant use, full accessibility evaluation, and sponsor acceptance remain separate.
 - Run the production Jekyll build and test the live links and rendering under the configured `/data_viz_guidance` base URL.
 - Obtain sponsor review of the proposed guidance, source interpretation and publication choices.
 

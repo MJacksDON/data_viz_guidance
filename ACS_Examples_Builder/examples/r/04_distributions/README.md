@@ -68,7 +68,7 @@ run_histogram(source = "dataframe", dataframe = my_data,
 
 This R version implements **CSV and data.frame inputs**. Python's API/Excel
 acquisition paths remain available separately; no R API/Excel execution is
-claimed. Other toolkit pages require their own R implementation and checks.
+claimed. The [ten-page R guide]({{ '/toolkit-r.html' | relative_url }}) documents the other nine implementations and their separate checks.
 
 ## Matching outputs
 

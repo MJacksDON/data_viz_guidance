@@ -229,7 +229,7 @@ def main():
             "environment": {"r": runtime, "python": platform.python_version(), "pandas": pd.__version__,
                             "numpy": np.__version__},
             "limits": ["Saved-data and synthetic edge/error cases; no Census API retrieval or source-value audit.",
-                       "One R counterpart: Histogram. No claim of R coverage for the other nine pages.",
+                       "This verifier covers Histogram only; review/verify_r_toolkit.py covers the other nine examples.",
                        "CSV values and common manifest fields match; image styling and runtime metadata may differ.",
                        "No independent participant study, full Section 508 review, deployment, or sponsor acceptance."]}
         (out / "verification.json").write_text(json.dumps(report, indent=2) + "\n")

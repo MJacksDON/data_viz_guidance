@@ -10,13 +10,13 @@ pad_identifier <- function(x, width) {
 }
 
 load_counties <- function(source = "csv", states, year = 2024L,
-                          input_file = NULL, dataframe = NULL) {
+                          input_file = NULL, dataframe = NULL, max_states = 6L) {
   source <- tolower(trimws(source))
   if (!source %in% c("csv", "dataframe")) {
     stop("R supports csv or dataframe; use the documented Python acquisition route for API/Excel inputs.")
   }
   states <- unique(states)
-  if (!length(states) || length(states) > 6L) stop("Specify 1 to 6 states.")
+  if (!length(states) || length(states) > max_states) stop(paste("Specify 1 to", max_states, "states."))
   if (length(year) != 1L || !is.finite(year) || year != trunc(year) ||
       year < 2010 || year > 2024) stop("Example mappings cover integer release years 2010 through 2024.")
   if (source == "csv") {

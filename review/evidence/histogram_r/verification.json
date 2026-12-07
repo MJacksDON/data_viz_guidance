@@ -23,15 +23,15 @@
   },
   "check_groups_passed": 19,
   "check_groups_expected": 19,
-  "timestamp_utc": "2026-12-07T16:00:49.426763+00:00",
-  "git_head": "8b460c45d4473268355d260567b5ebc56b36be21",
+  "timestamp_utc": "2026-12-07T17:01:04.423679+00:00",
+  "git_head": "c99a9ae1c117509cc8f9bd68ed7aae5e59418d08",
   "git_worktree_dirty": true,
   "source_sha256": {
     "ACS_Examples_Builder/examples/python/04_distributions/histogram.py": "2946a2cdf571cbe69aac438886d93df5c119a1ccf7c354492aa325efccc47d95",
     "ACS_Examples_Builder/examples/python/04_distributions/common/county_income.py": "a295fe9dab93496515c73b016de29802fbcaea7cebcc913941d3b972e151b692",
-    "ACS_Examples_Builder/examples/r/04_distributions/histogram.R": "6baf3cf4f5bea7f5d0a5f1c4ecb572655593b7734cf63093067c6aee3bb8e5d0",
+    "ACS_Examples_Builder/examples/r/04_distributions/histogram.R": "82c8d11c2893cec97d1b0724ecfcfc624b2b02e443fc11d4a9268b791b04217f",
     "assets/examples/histogram/histogram_county_data.csv": "079f9f81de52913a0411a9d9ba6555666ea3abd622dec55372c988d5fd28cd3c",
-    "review/verify_histogram_r.py": "44ef6f95523ea01474f8268d6e030cc49c2b4108835dd4dd31f0f0172342eae7"
+    "review/verify_histogram_r.py": "dbc1b87d8e10b47d00783ea9855b54a2f44bfcf0df71397f6e6fe997ac4450bc"
   },
   "environment": {
     "r": "R version 4.5.0 (2025-04-11)",
@@ -41,7 +41,7 @@
   },
   "limits": [
     "Saved-data and synthetic edge/error cases; no Census API retrieval or source-value audit.",
-    "One R counterpart: Histogram. No claim of R coverage for the other nine pages.",
+    "This verifier covers Histogram only; review/verify_r_toolkit.py covers the other nine examples.",
     "CSV values and common manifest fields match; image styling and runtime metadata may differ.",
     "No independent participant study, full Section 508 review, deployment, or sponsor acceptance."
   ]

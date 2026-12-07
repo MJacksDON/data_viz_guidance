@@ -178,7 +178,7 @@ Compare both implementations using:
 python review/verify_histogram_r.py --output-root toolkit_runs/histogram_r_validation
 ```
 
-The verifier executes Python and R for the saved 359 observations at three bin widths, compares the CSVs and shared manifest fields, and exercises boundary and invalid-input cases. Read the actual `histogram-r-parity` workflow result and retained `verification.json` before reporting a pass. R output styling may differ; the analytical values must agree. This R counterpart supports CSV and R data.frame input. The Python API/Excel routes, other pages' R coverage, manual accessibility review, and sponsor acceptance remain separate.
+The verifier executes Python and R for the saved 359 observations at three bin widths, compares the CSVs and shared manifest fields, and exercises boundary and invalid-input cases. Read the actual `histogram-r-parity` workflow result and retained `verification.json` before reporting a pass. R output styling may differ; the analytical values must agree. This R counterpart supports CSV and R data.frame input. The other nine verified R counterparts are documented in the [ten-page R guide]({{ '/toolkit-r.html' | relative_url }}). R API/Excel acquisition, manual accessibility review, and sponsor acceptance remain separate.
 
 ### 8.4 Reproducibility and Adaptation
 

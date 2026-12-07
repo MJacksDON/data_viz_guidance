@@ -17,25 +17,34 @@ identified in those records. Final Week 8 validation and sponsor
 acceptance must be recorded separately.
 
 Remaining acceptance work includes independent reproduction, rendered
-accessibility testing, resolution of required R coverage, and review
+accessibility testing, review of the delivered R scope, and review
 of refreshed outputs.
 
-## Histogram R counterpart
+## R coverage for all ten assigned pages
 
-PR #17's handoff branch adds a base-R Histogram for the same saved CSV and
-parameter contract as Python. The [R guide]({{ '/histogram-r.html' | relative_url }})
-and `review/verify_histogram_r.py` document and execute the cross-language checks.
-The `histogram-r-parity` Actions job records the actual outcome and retains the
-report and generated outputs. Its presence alone is not a passing result.
-Local execution with R 4.5.0 and Python 3.12.16 passed all 19 check groups,
-including the saved 359 observations at three bin widths, both CSV schemas,
-boundary cases, exclusions, invalid inputs, and the data.frame entry point.
-The [local report]({{ '/review/evidence/histogram_r/verification.json' | relative_url }})
-records the exact source hashes and uncommitted worktree status; CI records
-identify their checked-out commit separately. The guide links all eight saved
-R outputs, with analytical CSV values and common manifest fields matching Python.
-Coverage is one R example; other pages, fresh retrieval, independent participant
-outcomes, and full accessibility/sponsor review remain separate.
+PR #17's handoff branch now includes independently executable base-R counterparts
+for Histogram and the other nine assigned pages. The [ten-page R guide]({{ '/toolkit-r.html' | relative_url }})
+links all sources, saved Census inputs, commands, results, and the all-example
+runner. R supports CSV and data.frame input; R API/Excel acquisition is not
+implemented. Existing Python sources and published illustrations are retained.
+
+Local execution with R 4.5.0 and Python 3.12.16 passed **71 check groups** for the
+nine additions and **19 Histogram check groups**. Both languages actually ran;
+checks compare analytical CSV values, shared manifest fields, and R HTML values,
+then exercise independent invariants and selected edge/error cases. All ten R
+jobs also execute together through the saved-data runner. See the
+[nine-example report]({{ '/review/evidence/r_toolkit/verification.json' | relative_url }})
+and [Histogram report]({{ '/review/evidence/histogram_r/verification.json' | relative_url }}).
+Local records identify the parent commit, uncommitted tree, source hashes, and
+runtime. The `toolkit-r-parity` and `histogram-r-parity` Actions jobs separately
+record results for their actual checked-out commit and retain generated outputs.
+
+The complete Nested Categories export is preserved as a new R replay input;
+Pyramid detailed age cells come from the official B01001 bulk table, with source
+hashes in the input provenance record. Saved-data comparisons do not establish
+fresh authenticated API retrieval, independent participant success, full
+Section 508 conformance, deployment, or sponsor acceptance. PR merge and site
+publication remain sponsor actions.
 
 ## Version and scope
 
@@ -86,10 +95,10 @@ The earlier submission blocker is resolved.
 
 | Priority | Item | Required completion evidence |
 |---|---|---|
-| 1 | Regenerate Nested Categories raw counts | A fresh export with complete raw fields; partition, denominator, and overlap checks; reviewed figure/table agreement before replacing published assets |
+| 1 | Review Nested Categories raw-count replay | Complete supplied raw export and Python/R partition, denominator, and overlap checks are delivered; review figure/table agreement and refresh provenance before replacing original published assets |
 | 1 | Independently run all ten assigned jobs | Actual environment and commit, ten-job status/logs, failures, review and corrections; API key excluded |
 | 1 | Review all ten rendered pages | Figures, meaningful alternatives, tables/downloads, source period/units, noncolor distinctions, contrast, zoom/reflow and screen-reader findings; keyboard checks where applicable |
-| 1 | Resolve required R coverage | Sponsor decision, required scripts, actual execution and numerical comparison; other contributors' R files do not establish parity for these examples |
+| 1 | Review delivered R scope | Ten CSV/data.frame implementations with executed parity evidence; confirm whether sponsor needs additional API/Excel acquisition routes |
 | 2 | Observe maintainer use | Locate guidance, retrieve matching data/source definitions, run and check one example; record attempts, assistance and outcomes |
 | 2 | Close sponsor comments | Actual PR decision, accepted commit, remaining issue owners and handoff responsibilities |
 | Later bounded enhancement | Histogram/Uncertainty interaction integration | Separate reviewed component, full-site behavior and accessibility evidence before claiming deployment |
