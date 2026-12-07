@@ -75,6 +75,20 @@ Keep the existing denominators: ten assigned pages for draft contribution covera
 
 The Week 7 Census template requires the Weeks 5–6 review, tools, sponsor/peer communication, transition progress, questions, and Week 8 next steps. Add the scenario evidence without inventing AI/model functionality. Week 8 consolidates findings, ethics/privacy/security, KPI results, lessons, recommendations, the narrated presentation, and Appendix A transition/knowledge transfer.
 
+## Week 8 validation results
+
+The saved-data Histogram exercise completed successfully in Google Colab. Expected counts passed for Florida (67), Georgia (159), and Virginia (133), with zero exclusions. Bin frequencies reconciled to all 359 included observations, and the generated figure was inspected.
+
+GitHub Actions validation passed for commit `3da9a2b`:
+- Saved-data and code checks: passed.
+- Jekyll site build: passed.
+- Generated toolkit link checks: passed.
+
+Validation run:
+https://github.com/MJacksDON/data_viz_guidance/actions/runs/47840364275
+
+These results do not establish fresh API retrieval, independent user evaluation, or full Section 508 conformance.
+
 ## Handoff instructions
 
 Start with [REPRODUCE_TOOLKIT.md](../ACS_Examples_Builder/REPRODUCE_TOOLKIT.md). Record the accepted commit and actual validation run URLs. Keep the saved-data API provenance and statistical limitations with each example. Update the figure, downloadable data, descriptive text, reviewed HTML table, and review record together when refreshing a result. Source code generation does not automatically update the published tables.
