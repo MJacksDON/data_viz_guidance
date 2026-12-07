@@ -87,6 +87,16 @@ jobs:
         run: python review/check_supplied_acs_data.py
       - name: Check complete nested exports and invalid-input handling
         run: python -m unittest discover -s review/tests -p "test_*.py"
+      - name: Replay corrected layouts and execution metadata
+        run: python review/replay_output_review.py --output-root toolkit_runs/output_review
+      - name: Retain generated-output retest evidence
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: generated-output-review-${{ github.run_id }}
+          path: toolkit_runs/output_review/
+          if-no-files-found: warn
+          retention-days: 30
 
   site-build:
     runs-on: ubuntu-latest

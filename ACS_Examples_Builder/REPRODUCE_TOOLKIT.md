@@ -98,6 +98,8 @@ For each run, inspect:
 
 The runner requires each job's expected PNG files before recording generation. A `generated_unreviewed` result still needs source, numerical, layout, and accessibility review. Generation does not automatically replace the website's saved figures or reviewed HTML tables. Some published layouts were subsequently adjusted by `review/rebuild_reviewed_acs_layouts.py`; read its instructions before refreshing those assets.
 
+The [generated-output review record](https://github.com/MJacksDON/data_viz_guidance/blob/maya-week8-final-handoff/review/GENERATED_OUTPUT_REVIEW.md) documents the later generator corrections, retained Week 7 replay inputs, and human review checklist. New Bubble/Scatter manifests distinguish completed API execution from a local-input run. Original manifests and their `generated_unreviewed` status remain preserved; subsequent review is recorded separately.
+
 ## 3. Run exactly the ten assigned jobs
 
 ```bash

@@ -28,6 +28,8 @@ Remaining acceptance work includes independent reproduction, rendered
 accessibility testing, review of the delivered R scope, and review
 of refreshed outputs.
 
+The December 7 [generated-output follow-up](https://github.com/MJacksDON/data_viz_guidance/blob/maya-week8-final-handoff/review/GENERATED_OUTPUT_REVIEW.md) corrects and retests the four recorded generator layout findings and stale Bubble/Scatter execution wording. It preserves the supplied analytical values and original execution records. These AI-assisted checks do not record human author approval or close the remaining acceptance activities.
+
 ## R coverage for all ten assigned pages
 
 PR #17's handoff branch now includes independently executable base-R counterparts

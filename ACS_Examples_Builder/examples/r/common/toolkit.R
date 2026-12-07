@@ -156,7 +156,7 @@ run_relationship <- function(chart,df,states,out,source,input_file) {
     point_estimate_definition="100 * B17001_002E / B17001_001E",
     size_encoding=if(is_bubble) "bubble marker area in points squared proportional to B01003_001E" else "constant marker size; no third variable encoded",
     moe_note="No derived poverty percentage MOE computed; published count and income MOEs retained.",r=R.version.string,checks=checks,
-    manual_accessibility_verification="NOT PERFORMED",live_census_api_execution="requires analyst run",input_mode=source,
+    manual_accessibility_verification="NOT PERFORMED",live_census_api_execution="not requested (local input)",input_mode=source,
     source_file=if(is.null(input_file)) NULL else basename(input_file),api_used=FALSE,user_provided_data=TRUE,input_schema="Census raw or normalized")
   write_json(manifest,file.path(out,paste0(chart,"_manifest.json")))
   result
