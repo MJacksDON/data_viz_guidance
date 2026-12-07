@@ -5,8 +5,10 @@ permalink: toolkit-reproduction.html
 ---
 
 # Reproduce the ten-page Census Visualization Implementation Toolkit
+[View the continuation roadmap]({{ '/toolkit-next-steps.html' | relative_url }}).
 
 The ten assigned pages retain their original illustrations and add ACS examples. The all-example runner also contains **Small Multiples**, a supplementary job outside the ten-page denominator. The interactive Histogram lab is a separate component and is not present in the inspected repository baseline.
+
 
 ## First task: reproduce the saved Histogram
 
