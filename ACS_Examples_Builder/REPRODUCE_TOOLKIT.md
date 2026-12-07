@@ -8,6 +8,39 @@ permalink: toolkit-reproduction.html
 
 The ten assigned pages retain their original illustrations and add ACS examples. The all-example runner also contains **Small Multiples**, a supplementary job outside the ten-page denominator. The interactive Histogram lab is a separate component and is not present in the inspected repository baseline.
 
+## First task: reproduce the saved Histogram
+
+This exercise uses the Census data already included in the repository.
+It makes no Census API request and requires no API key.
+
+Use Python 3.10 or later. From the complete repository's root directory:
+
+```bash
+python -m pip install -r ACS_Examples_Builder/requirements.txt
+python ACS_Examples_Builder/examples/python/04_distributions/histogram.py --source csv --input-file assets/examples/histogram/histogram_county_data.csv --states Florida Georgia Virginia --bin-width 10000 --output-dir toolkit_runs/first_histogram
+```
+
+Open `toolkit_runs/first_histogram/` and inspect:
+
+- `histogram_acs.png`: the generated chart.
+- `histogram_summary.csv`: included and excluded county counts.
+- `histogram_bins.csv`: bin boundaries and frequencies.
+- `histogram_data_table.html`: generated tables for review.
+
+For the supplied data, expect 67 valid Florida observations, 159 Georgia observations, and 133 Virginia observations.
+For each state, the sum of bin frequencies must equal its valid county count.
+
+Each observation is a county median household-income estimate.
+The chart does not show individual household incomes.
+
+To explore a design choice, rerun with `--bin-width 5000` and a different output directory. Check that the total number of
+included counties stays the same.
+
+Generated figures, descriptions, and tables require review before publication. Generation does not automatically update the website
+or establish accessibility conformance.
+
+For fresh Census retrieval, follow the separate API instructions below.
+
 ## 1. Start from a complete repository
 
 Clone or download the branch under review and keep its directory structure. Open a terminal in the repository root, where `_config.yml`, `assets`, `review`, and `ACS_Examples_Builder` are located. Use Python 3.10 or later.
