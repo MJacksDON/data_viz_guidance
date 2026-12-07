@@ -20,6 +20,23 @@ Remaining acceptance work includes independent reproduction, rendered
 accessibility testing, resolution of required R coverage, and review
 of refreshed outputs.
 
+## Histogram R counterpart
+
+PR #17's handoff branch adds a base-R Histogram for the same saved CSV and
+parameter contract as Python. The [R guide]({{ '/histogram-r.html' | relative_url }})
+and `review/verify_histogram_r.py` document and execute the cross-language checks.
+The `histogram-r-parity` Actions job records the actual outcome and retains the
+report and generated outputs. Its presence alone is not a passing result.
+Local execution with R 4.5.0 and Python 3.12.16 passed all 19 check groups,
+including the saved 359 observations at three bin widths, both CSV schemas,
+boundary cases, exclusions, invalid inputs, and the data.frame entry point.
+The [local report]({{ '/review/evidence/histogram_r/verification.json' | relative_url }})
+records the exact source hashes and uncommitted worktree status; CI records
+identify their checked-out commit separately. The guide links all eight saved
+R outputs, with analytical CSV values and common manifest fields matching Python.
+Coverage is one R example; other pages, fresh retrieval, independent participant
+outcomes, and full accessibility/sponsor review remain separate.
+
 ## Version and scope
 
 This follow-up starts from sponsor commit `1d863434f33b825ba02692e64f8bd2b9ac9ac2af`. Maya's initial ten-page contribution was merged in [PR #11](https://github.com/emolfino-census/data_viz_guidance/pull/11), merge commit `5df855a2766f2af6838538b3865b163b86e733a0`. All ten assigned page blobs at the inspected sponsor baseline match the merged contribution. Newer shared site/team changes are retained by starting from sponsor main.

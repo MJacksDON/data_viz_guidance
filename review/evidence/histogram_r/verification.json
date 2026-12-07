@@ -1,0 +1,48 @@
+{
+  "passed": true,
+  "checks": {
+    "saved_counties_width_5000_all_outputs_and_parity": true,
+    "saved_counties_width_10000_all_outputs_and_parity": true,
+    "saved_counties_width_20000_all_outputs_and_parity": true,
+    "tidy_schema_sentinels_missing_values_moe_flags_identifiers_html": true,
+    "raw_acs_schema_and_nondefault_bin_width": true,
+    "exact_edges_adjacent_floats_and_final_upper_endpoint": true,
+    "reject_duplicate_geoid_both_languages": true,
+    "reject_missing_year_both_languages": true,
+    "reject_wrong_release_year_both_languages": true,
+    "reject_malformed_geoid_both_languages": true,
+    "reject_missing_name_both_languages": true,
+    "reject_missing_state_both_languages": true,
+    "reject_fewer_than_five_valid_both_languages": true,
+    "reject_zero_width_both_languages": true,
+    "reject_negative_width_both_languages": true,
+    "reject_nan_width_both_languages": true,
+    "reject_infinite_width_both_languages": true,
+    "reject_excessive_bins_both_languages": true,
+    "r_dataframe_entry_point": true
+  },
+  "check_groups_passed": 19,
+  "check_groups_expected": 19,
+  "timestamp_utc": "2026-12-07T16:00:49.426763+00:00",
+  "git_head": "8b460c45d4473268355d260567b5ebc56b36be21",
+  "git_worktree_dirty": true,
+  "source_sha256": {
+    "ACS_Examples_Builder/examples/python/04_distributions/histogram.py": "2946a2cdf571cbe69aac438886d93df5c119a1ccf7c354492aa325efccc47d95",
+    "ACS_Examples_Builder/examples/python/04_distributions/common/county_income.py": "a295fe9dab93496515c73b016de29802fbcaea7cebcc913941d3b972e151b692",
+    "ACS_Examples_Builder/examples/r/04_distributions/histogram.R": "6baf3cf4f5bea7f5d0a5f1c4ecb572655593b7734cf63093067c6aee3bb8e5d0",
+    "assets/examples/histogram/histogram_county_data.csv": "079f9f81de52913a0411a9d9ba6555666ea3abd622dec55372c988d5fd28cd3c",
+    "review/verify_histogram_r.py": "44ef6f95523ea01474f8268d6e030cc49c2b4108835dd4dd31f0f0172342eae7"
+  },
+  "environment": {
+    "r": "R version 4.5.0 (2025-04-11)",
+    "python": "3.12.16",
+    "pandas": "2.2.3",
+    "numpy": "2.3.5"
+  },
+  "limits": [
+    "Saved-data and synthetic edge/error cases; no Census API retrieval or source-value audit.",
+    "One R counterpart: Histogram. No claim of R coverage for the other nine pages.",
+    "CSV values and common manifest fields match; image styling and runtime metadata may differ.",
+    "No independent participant study, full Section 508 review, deployment, or sponsor acceptance."
+  ]
+}

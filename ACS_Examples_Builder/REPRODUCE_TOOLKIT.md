@@ -18,7 +18,7 @@ It makes no Census API request and requires no API key.
 Use Python 3.10 or later. From the complete repository's root directory:
 
 ```bash
-python -m pip install -r ACS_Examples_Builder/requirements.txt
+python -m pip install -r ACS_Examples_Builder/examples/python/04_distributions/requirements.txt
 python ACS_Examples_Builder/examples/python/04_distributions/histogram.py --source csv --input-file assets/examples/histogram/histogram_county_data.csv --states Florida Georgia Virginia --bin-width 10000 --output-dir toolkit_runs/first_histogram
 ```
 
@@ -43,16 +43,28 @@ or establish accessibility conformance.
 
 For fresh Census retrieval, follow the separate API instructions below.
 
+### Reproduce the same Histogram in R
+
+The [R reproduction guide]({{ '/histogram-r.html' | relative_url }}) provides the same CSV input, parameters, output filenames, and Python/R comparisons. It uses only R's supplied packages and requires no API key. After installing R, run from the repository root:
+
+```bash
+Rscript ACS_Examples_Builder/examples/r/04_distributions/histogram.R --source csv --input-file assets/examples/histogram/histogram_county_data.csv --states Florida Georgia Virginia --year 2024 --bin-width 10000 --output-dir toolkit_runs/r_histogram
+python review/verify_histogram_r.py --output-root toolkit_runs/histogram_r_validation
+```
+
+The verifier requires Python's distribution dependencies and an Rscript executable. Choose a new or empty validation folder. Read its report and the actual Actions job result; this does not establish R coverage for the other nine assigned pages.
+
+
 ## 1. Start from a complete repository
 
 Clone or download the branch under review and keep its directory structure. Open a terminal in the repository root, where `_config.yml`, `assets`, `review`, and `ACS_Examples_Builder` are located. Use Python 3.10 or later.
 
 ```bash
-python -m pip install -r
-ACS_Examples_Builder/examples/python/04_distributions/requirements.txt
+python -m pip install -r ACS_Examples_Builder/requirements.txt
+python ACS_Examples_Builder/build_acs_examples.py --dry-run
 ```
 
-A dry run lists jobs without requesting data. It does not prove API access or successful chart generation. Use `python3` instead of `python` if required by your installation.
+A dry run lists jobs without requesting data. It does not prove API access or successful chart generation. Use `python3` instead of `python` if required by your installation. For the saved Histogram in Colab, use the narrower distribution requirements in the first task above; the full requirements include notebook-kernel tooling intended for a separate local environment.
 
 ## 2. Generate one example using the Census API
 
@@ -117,7 +129,7 @@ The individual scripts support CSV/Excel inputs and Python DataFrames; these mod
 
 The static Boxplot and Histogram saved county inputs can be replayed directly using the distribution README. Other published result tables may need an explicit schema conversion to serve as input. Do not silently relabel a result table as a raw extract. Local input provenance, units, year, geography, denominators, and uncertainty remain the analyst's responsibility.
 
-The repository-level `RUN_ALL_ACS_EXAMPLES.ipynb` provides a packaged API workflow. Previously referenced per-chart notebooks and R counterparts are not bundled in these four Python folders. Verify required R coverage with the sponsor.
+The repository-level `RUN_ALL_ACS_EXAMPLES.ipynb` provides a packaged API workflow. Previously referenced per-chart notebooks are not bundled in these four Python folders. The Histogram now has a separately documented CSV/data.frame R counterpart; required R coverage for the other nine assigned pages remains to be resolved with the sponsor.
 
 ## 6. Review the rendered site and hand off the contribution
 

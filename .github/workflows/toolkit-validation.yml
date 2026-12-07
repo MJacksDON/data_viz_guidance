@@ -2,7 +2,7 @@ name: Validate ten-page ACS toolkit
 
 on:
   push:
-    branches: ["maya-toolkit-week7-readiness"]
+    branches: ["maya-toolkit-week7-readiness", "maya-week8-final-handoff"]
   pull_request:
     paths:
       - "ACS_Examples_Builder/**"
@@ -18,6 +18,30 @@ permissions:
   contents: read
 
 jobs:
+  histogram-r-parity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Set up R
+        uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: 'release'
+          use-public-rspm: false
+      - name: Record R version
+        run: Rscript --version
+      - name: Install Histogram Python dependencies
+        run: python -m pip install -r ACS_Examples_Builder/examples/python/04_distributions/requirements.txt
+      - name: Execute and compare Python and R Histograms
+        run: python review/verify_histogram_r.py --output-root toolkit_runs/histogram_r_validation
+      - name: Retain Histogram parity evidence
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: histogram-r-parity-${{ github.run_id }}
+          path: toolkit_runs/histogram_r_validation/
+          if-no-files-found: warn
+          retention-days: 30
+
   saved-data-and-code:
     runs-on: ubuntu-latest
     steps:
