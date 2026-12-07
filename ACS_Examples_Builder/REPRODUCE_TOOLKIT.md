@@ -116,7 +116,7 @@ python -m unittest discover -s review/tests -p "test_*.py"
 
 The first command checks ten-page file references and the Python command-line entry points. The second recalculates the existing saved-data arithmetic checks and writes `review/ACS_DATA_CHECKS.json`; it makes no API request. The unit tests use explicitly synthetic temporary category inputs to test export completeness and rejection of inconsistent partitions. They are not Census evidence or participant results.
 
-The saved Nested Categories CSV predates the raw-count export correction. Its percentages can be checked, but the omitted raw B03002 child counts and DP03 counts prevent a complete source-count audit. The corrected generator retains those fields on **new runs**. Regenerate and review a new export before replacing the website's saved CSV, reviewed table, or figures.
+The website's original saved Nested Categories result CSV predates the raw-count export correction. Its percentages can be checked, but it omits raw B03002 child counts and DP03 counts. A separate complete supplied export is now bundled as [the Nested Categories replay input](examples/r/data/nested_categories.csv), with source hashes and transformations in the [input provenance record](examples/r/data/provenance.json). The ten-page comparison suite executes both Python and R on this input and checks partitions, denominators, and overlap. The corrected generator also retains raw fields on new runs. Review the replay input and refresh provenance before replacing the website's saved CSV, reviewed table, and figures together; the newer replay input does not retroactively change the historical published outputs.
 
 ## 5. Use local inputs when appropriate
 

@@ -13,8 +13,16 @@ through PR #11. The Week 7 readiness improvements were subsequently
 merged through PR #15.
 
 Earlier execution results below describe the versions and environments
-identified in those records. Final Week 8 validation and sponsor
-acceptance must be recorded separately.
+identified in those records. At implementation commit
+`8eb3762d90b6d7b9a1a28ed9be79936c860759dc`,
+[fork run 47875861841](https://github.com/MJacksDON/data_viz_guidance/actions/runs/47875861841)
+and [sponsor PR run 47875883587](https://github.com/emolfino-census/data_viz_guidance/actions/runs/47875883587)
+passed all four jobs: `toolkit-r-parity`, `histogram-r-parity`,
+`saved-data-and-code`, and `site-build`. The fork run tests the submitted
+head directly; the sponsor run tests a temporary PR merge checkout.
+For a later documentation commit, read its actual workflow result rather
+than assigning these earlier passes to it. Sponsor acceptance and website
+publication remain separate from validation.
 
 Remaining acceptance work includes independent reproduction, rendered
 accessibility testing, review of the delivered R scope, and review
@@ -46,7 +54,7 @@ fresh authenticated API retrieval, independent participant success, full
 Section 508 conformance, deployment, or sponsor acceptance. PR merge and site
 publication remain sponsor actions.
 
-## Version and scope
+## Historical foundation version and scope
 
 This follow-up starts from sponsor commit `1d863434f33b825ba02692e64f8bd2b9ac9ac2af`. Maya's initial ten-page contribution was merged in [PR #11](https://github.com/emolfino-census/data_viz_guidance/pull/11), merge commit `5df855a2766f2af6838538b3865b163b86e733a0`. All ten assigned page blobs at the inspected sponsor baseline match the merged contribution. Newer shared site/team changes are retained by starting from sponsor main.
 
@@ -83,7 +91,7 @@ Thirteen fresh grouped arithmetic checks over the current GitHub CSV contents pa
 
 This evidence checks saved-file arithmetic. It does not execute the Python scripts, independently authenticate Census values, verify the source inflation factors, or demonstrate participant understanding. See [TOOLKIT_SOURCE_AUDIT.json](TOOLKIT_SOURCE_AUDIT.json) for the source blob identities and check names. The existing 16-check Python verifier is retained for actual execution in CI or the maintainer environment.
 
-## Executed validation
+## Historical Week 7 executed validation
 
 [Actions run 46556820110](https://github.com/MJacksDON/data_viz_guidance/actions/runs/46556820110), implementation commit `106341ccf9f6cdc20df81878646a4fe3a8af3d1b`, passed Python compilation, ten-page references and CLI startup, all 16 existing saved-data checks, two Nested Categories export/replay and invalid-partition tests, and the Jekyll build. The branch adds generated-page/link checks as a follow-up; consult its latest Actions result. Automated replay does not establish independent human use, fresh API retrieval, or accessibility conformance.
 
