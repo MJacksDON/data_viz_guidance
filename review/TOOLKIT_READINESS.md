@@ -6,6 +6,20 @@ permalink: toolkit-readiness.html
 
 # Ten-page toolkit readiness and handoff
 
+## Current integration status
+
+The initial ten-page contribution was merged into the sponsor repository
+through PR #11. The Week 7 readiness improvements were subsequently
+merged through PR #15.
+
+Earlier execution results below describe the versions and environments
+identified in those records. Final Week 8 validation and sponsor
+acceptance must be recorded separately.
+
+Remaining acceptance work includes independent reproduction, rendered
+accessibility testing, resolution of required R coverage, and review
+of refreshed outputs.
+
 ## Version and scope
 
 This follow-up starts from sponsor commit `1d863434f33b825ba02692e64f8bd2b9ac9ac2af`. Maya's initial ten-page contribution was merged in [PR #11](https://github.com/emolfino-census/data_viz_guidance/pull/11), merge commit `5df855a2766f2af6838538b3865b163b86e733a0`. All ten assigned page blobs at the inspected sponsor baseline match the merged contribution. Newer shared site/team changes are retained by starting from sponsor main.
@@ -47,7 +61,9 @@ This evidence checks saved-file arithmetic. It does not execute the Python scrip
 
 [Actions run 46556820110](https://github.com/MJacksDON/data_viz_guidance/actions/runs/46556820110), implementation commit `106341ccf9f6cdc20df81878646a4fe3a8af3d1b`, passed Python compilation, ten-page references and CLI startup, all 16 existing saved-data checks, two Nested Categories export/replay and invalid-partition tests, and the Jekyll build. The branch adds generated-page/link checks as a follow-up; consult its latest Actions result. Automated replay does not establish independent human use, fresh API retrieval, or accessibility conformance.
 
-The sponsor PR creation attempt returned GitHub HTTP 403. [Submission text and the comparison link](PULL_REQUEST_DESCRIPTION.md) are prepared; sponsor PR submission remains pending.
+An earlier submission attempt returned GitHub HTTP 403. The Week 7 readiness contribution was subsequently submitted and
+merged through [PR #15](https://github.com/emolfino-census/data_viz_guidance/pull/15).
+The earlier submission blocker is resolved.
 
 ## Priority acceptance work
 
