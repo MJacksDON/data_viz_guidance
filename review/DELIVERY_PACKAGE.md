@@ -10,6 +10,26 @@ This toolkit connects ten existing guidance pages to public American Community S
 
 **Delivery status:** Earlier guidance and readiness contributions were merged through [PR #11](https://github.com/emolfino-census/data_viz_guidance/pull/11) and [PR #15](https://github.com/emolfino-census/data_viz_guidance/pull/15). The latest ten-page R implementations and generator corrections are proposed in [PR #17](https://github.com/emolfino-census/data_viz_guidance/pull/17), open and unmerged at this December 8 status check. The current website and proposed additions are separate review targets.
 
+## Presentation and academic companion materials
+
+The current presentation has **13 slides**. Slide 9 contains the guided demonstration, and Slide 13 combines the continuation roadmap and closing feedback request.
+
+| Companion | Delivery status |
+|---|---|
+| Re-recorded presentation | Maya reports the revised narration is recorded; the team-accessible recording URL is still to be supplied. |
+| Final slides or slide PDF | Share alongside the recording using the final matching version. No team-accessible URL is recorded here yet. |
+| Cumulative report | Share the final approved report through the course or team location. No team-accessible URL is recorded here yet. |
+| [Guided demonstration instructions](https://github.com/MJacksDON/data_viz_guidance/blob/maya-week8-final-handoff/review/demo/README.md) | Public implementation walkthrough, preparation steps, and fallback instructions. |
+
+These academic materials are separate from the public implementation package. A personal ChatGPT file link is not a substitute for a link recipients can access. Add the final sharing URLs after checking recipient permissions.
+
+### Implementation and demonstration versions
+
+- Historical correction/implementation evidence remains pinned to `38ba6f544876217705d201ee3f8a0e5d28c74bd4`.
+- The guided demonstration uses analytical code/data at `f1bebfbee484bf35100a82a25cb0ebbffe5e5f2e`.
+- Its notebook wrapper is pinned at `3e94cba04a17f1433588cfff838709224d3ad352`; [the corresponding workflow](https://github.com/MJacksDON/data_viz_guidance/actions/runs/48078361032) completed successfully for that commit.
+- Later documentation commits require their own checks. Preserve the version attached to each evidence record.
+
 ## Open the materials
 | Resource | What to review |
 |---|---|
@@ -99,4 +119,4 @@ Please provide feedback on:
 2. Which source, presentation, or accessibility issues should be addressed first.
 3. Which maintenance or extension work should be prioritized for the next cohort.
 
-The cumulative academic report, narrated presentation, and sponsor demonstration are separate companion materials. This index supplies the public implementation review route; it does not claim that those academic submissions or the final recording are complete.
+This index supplies the public implementation review route. Academic submission, recording playback, recipient access, and sponsor-session outcomes should be recorded separately.

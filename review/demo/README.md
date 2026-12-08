@@ -33,7 +33,7 @@ Use the viewer's numbered navigation in order:
 5. **Coverage:** actual all-ten R status and existing comparison groups.
 6. **Handoff:** the reproducible path and the remaining human review.
 
-Allow about 2:15-2:30, then check the presenter's actual speaking time. Describe the viewer as prepared results. Use the corresponding current presentation demo slide (Slide 9 in the 14-slide deck).
+Allow about 2:15-2:30, then check the presenter's actual speaking time. Describe the viewer as prepared results. Use the corresponding current presentation demo slide (Slide 9 in the 13-slide deck).
 
 ## Sponsor interaction
 
