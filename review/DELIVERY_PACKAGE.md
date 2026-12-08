@@ -18,6 +18,7 @@ This toolkit connects ten existing guidance pages to public American Community S
 | [Python reproduction instructions](https://github.com/MJacksDON/data_viz_guidance/blob/38ba6f544876217705d201ee3f8a0e5d28c74bd4/ACS_Examples_Builder/REPRODUCE_TOOLKIT.md) | Saved-data first task and separate Census API acquisition route |
 | [R implementation guide](https://github.com/MJacksDON/data_viz_guidance/blob/38ba6f544876217705d201ee3f8a0e5d28c74bd4/ACS_Examples_Builder/examples/r/README.md) | Ten saved-CSV/data.frame examples and the all-example runner |
 | [Download the tested source/data snapshot (ZIP)](https://github.com/MJacksDON/data_viz_guidance/archive/38ba6f544876217705d201ee3f8a0e5d28c74bd4.zip) | The complete repository at the tested implementation commit |
+| [Guided demonstration notebook](https://github.com/MJacksDON/data_viz_guidance/blob/maya-week8-final-handoff/review/demo/README.md) | One fixed snapshot, a prepared recording viewer, and an optional live bin-width rerun |
 | [Sponsor pull request #17](https://github.com/emolfino-census/data_viz_guidance/pull/17) | Proposed changes, current checks, and sponsor review |
 | [Correction and review record](https://github.com/MJacksDON/data_viz_guidance/blob/38ba6f544876217705d201ee3f8a0e5d28c74bd4/review/GENERATED_OUTPUT_REVIEW.md) | Retained historical outputs, separate corrections, and pending human decisions |
 | [Continuation roadmap](https://github.com/MJacksDON/data_viz_guidance/blob/38ba6f544876217705d201ee3f8a0e5d28c74bd4/review/TOOLKIT_NEXT_STEPS.md) | Priorities for the next cohort |
