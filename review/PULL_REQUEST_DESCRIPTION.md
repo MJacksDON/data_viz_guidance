@@ -37,6 +37,6 @@ R reproduces saved CSV/data.frame inputs; R API/Excel acquisition is outside thi
 
 Human source/method review, rendered-page accessibility evaluation, an unfamiliar-user task session, and sponsor acceptance/publication remain separate activities. Automated checks do not establish Section 508 conformance or independent user success.
 
-Please review the reproduction instructions, proposed page changes, correction evidence, and next-cohort priorities. The narrated presentation and cumulative academic report are companion materials to be supplied through course/team-accessible links; they are not bundled as public recordings in this repository.
+Please review the reproduction instructions, proposed page changes, correction evidence, and next-cohort priorities. The narrated presentation and cumulative academic report are companion materials shared separately with authorized course and sponsor recipients; they are not bundled as public recordings in this repository.
 
 Earlier guidance and readiness contributions were merged through PRs #11 and #15. This PR requests review of the current proposed additions; it does not claim they are already published.

@@ -14,14 +14,9 @@ This toolkit connects ten existing guidance pages to public American Community S
 
 The current presentation has **13 slides**. Slide 9 contains the guided demonstration, and Slide 13 combines the continuation roadmap and closing feedback request.
 
-| Companion | Delivery status |
-|---|---|
-| Re-recorded presentation | Maya reports the revised narration is recorded; the team-accessible recording URL is still to be supplied. |
-| Final slides or slide PDF | Share alongside the recording using the final matching version. No team-accessible URL is recorded here yet. |
-| Cumulative report | Share the final approved report through the course or team location. No team-accessible URL is recorded here yet. |
-| [Guided demonstration instructions](https://github.com/MJacksDON/data_viz_guidance/blob/maya-week8-final-handoff/review/demo/README.md) | Public implementation walkthrough, preparation steps, and fallback instructions. |
+The re-recorded presentation, matching slides, and cumulative report are companion materials shared separately with authorized course and sponsor recipients. Maya confirmed that the course group locker contains the final recording and report and is accessible to the sponsor team. The restricted sharing URL is distributed directly with the handoff email and is intentionally omitted from this public repository.
 
-These academic materials are separate from the public implementation package. A personal ChatGPT file link is not a substitute for a link recipients can access. Add the final sharing URLs after checking recipient permissions.
+[Open the public guided demonstration instructions](https://github.com/MJacksDON/data_viz_guidance/blob/maya-week8-final-handoff/review/demo/README.md) for the implementation walkthrough, preparation steps, and saved-output fallback.
 
 ### Implementation and demonstration versions
 
