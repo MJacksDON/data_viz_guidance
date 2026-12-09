@@ -12,9 +12,9 @@ This toolkit connects ten existing guidance pages to public American Community S
 
 ## Presentation and academic companion materials
 
-The current presentation has **13 slides**. Slide 9 contains the guided demonstration, and Slide 13 combines the continuation roadmap and closing feedback request.
+The rebuilt **15-slide full-project presentation** is the current deck. It covers the sponsor's problem, group and individual scope, development, ACS data, results, KPI performance, lessons, and continuation. Slide 9 contains a prepared demonstration of **no more than three minutes**. Slide 14 closes with the handoff priorities, and Slide 15 lists sources.
 
-The re-recorded presentation, matching slides, and cumulative report are companion materials shared separately with authorized course and sponsor recipients. Maya confirmed that the course group locker contains the final recording and report and is accessible to the sponsor team. The restricted sharing URL is distributed directly with the handoff email and is intentionally omitted from this public repository.
+**Replacement recording pending:** Maya is re-recording this revised presentation. The earlier recording is superseded for this handoff and is not offered as the current presentation. A replacement viewing link will be supplied after recording and recipient-access checks. The current deck, matching recording script, and cumulative report are companion materials shared separately with authorized recipients. Restricted course and working-deck links are omitted from this public repository.
 
 [Open the public guided demonstration instructions](https://github.com/MJacksDON/data_viz_guidance/blob/maya-week8-final-handoff/review/demo/README.md) for the implementation walkthrough, preparation steps, and saved-output fallback.
 
