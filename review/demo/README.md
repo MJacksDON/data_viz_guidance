@@ -33,7 +33,7 @@ Use the viewer's numbered navigation in order:
 5. **Coverage:** actual all-ten R status and existing comparison groups.
 6. **Handoff:** the reproducible path and the remaining human review.
 
-Keep the recorded demonstration at or below **3:00**, including screen switches. Describe the viewer as prepared results. It accompanies **Slide 9 in the rebuilt 15-slide full-project deck**. Skip the expandable three-state detail, bin-width changes, and live reruns in this short recording. The replacement full-project recording is pending.
+Keep the recorded demonstration at or below **3:00**, including screen switches. Describe the viewer as prepared results. It accompanies **Slide 9 in the rebuilt 15-slide full-project deck**. Skip the expandable three-state detail, bin-width changes, and live reruns in this short recording. The re-recorded full-project PowerPoint has been supplied; playback and viewing-link checks remain pending.
 
 ## Optional extended sponsor interaction
 
