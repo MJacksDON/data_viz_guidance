@@ -33,9 +33,11 @@ Use the viewer's numbered navigation in order:
 5. **Coverage:** actual all-ten R status and existing comparison groups.
 6. **Handoff:** the reproducible path and the remaining human review.
 
-Allow about 2:15-2:30, then check the presenter's actual speaking time. Describe the viewer as prepared results. Use the corresponding current presentation demo slide (Slide 9 in the 13-slide deck).
+Keep the recorded demonstration at or below **3:00**, including screen switches. Describe the viewer as prepared results. It accompanies **Slide 9 in the rebuilt 15-slide full-project deck**. Skip the expandable three-state detail, bin-width changes, and live reruns in this short recording. The replacement full-project recording is pending.
 
-## Sponsor interaction
+## Optional extended sponsor interaction
+
+The following interaction is separate from the three-minute recorded demo. Use it only in an extended interactive session.
 
 After the prepared walkthrough, return to section 6 in the notebook. Keep Florida fixed, choose `bin_width = 5000`, enable `RUN_INTERACTIVE`, and run the cell. It executes both original scripts into a new folder and compares the outputs. Expect 67 included counties, zero exclusions, and the PASS message. If useful, repeat with 20000.
 
